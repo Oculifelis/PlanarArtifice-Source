@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "enabled=false": {
+      "model": "primalartifice:block/crystal_lamp"
+    },
+    "enabled=true": {
+      "model": "primalartifice:block/crystal_lamp_on"
+    }
+  }
+}

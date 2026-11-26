@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "primalartifice:block/crystal_block",
+    "tints": [
+      {
+        "type": "thaumaturge:crystal_aspect"
+      }
+    ]
+  }
+}

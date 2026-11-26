@@ -1,0 +1,41 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 40
+    }
+  ],
+  "catalyst": "primalartifice:aspect_combiner",
+  "components": [
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:auram"
+        }
+      }
+    },
+    "#c:nuggets/bismuth",
+    "#c:nuggets/bismuth",
+    "thaumaturge:mechanism_complex",
+    "#c:nuggets/bismuth",
+    "#c:nuggets/bismuth"
+  ],
+  "instability": 8,
+  "result": {
+    "id": "primalartifice:aura_charger"
+  },
+  "research": {
+    "entry": "primalartifice:aura_charger"
+  }
+}

@@ -43,6 +43,7 @@ public final class PAClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener(PAClient::layers);
+        com.primalartifice.accretion.client.AccretionClient.init(modBus);
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
                 e.registerBlockEntityRenderer(PAMirror.MIRRORED_JAR_BE.get(), JarRenderer::new));
         // Connected glass: the nine Glassworking glasses join into one pane (blockstates use "primalartifice:connected").

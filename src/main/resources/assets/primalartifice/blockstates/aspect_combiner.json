@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "primalartifice:block/aspect_combiner"
+    },
+    "facing=south": {
+      "model": "primalartifice:block/aspect_combiner"
+    },
+    "facing=east": {
+      "model": "primalartifice:block/aspect_combiner",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "primalartifice:block/aspect_combiner",
+      "y": 90
+    }
+  }
+}

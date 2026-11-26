@@ -1,0 +1,33 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 30
+    }
+  ],
+  "catalyst": "thaumaturge:morphic_resonator",
+  "components": [
+    "thaumaturge:stone_arcane",
+    "thaumaturge:plate_iron",
+    "thaumaturge:stone_arcane",
+    "thaumaturge:plate_iron",
+    "thaumaturge:stone_arcane",
+    "thaumaturge:mechanism_complex"
+  ],
+  "instability": 5,
+  "result": {
+    "id": "primalartifice:crystal_bore"
+  },
+  "research": {
+    "entry": "primalartifice:crystal_bore"
+  }
+}

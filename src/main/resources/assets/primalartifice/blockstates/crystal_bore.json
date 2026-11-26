@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "primalartifice:block/crystal_bore"
+    },
+    "facing=down": {
+      "model": "primalartifice:block/crystal_bore",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "primalartifice:block/crystal_bore",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "primalartifice:block/crystal_bore",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "primalartifice:block/crystal_bore",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "primalartifice:block/crystal_bore",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

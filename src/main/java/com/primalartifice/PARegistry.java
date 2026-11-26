@@ -44,6 +44,8 @@ public final class PARegistry {
     public static final DeferredRegister<WandCap> CAPS = DeferredRegister.create(WandCap.REGISTRY_KEY, MODID);
 
     private static final List<Supplier<? extends Item>> TAB_ITEMS = new ArrayList<>();
+    /** Extra tab entries added after the plain items (for example one stack per aspect). */
+    public static final List<java.util.function.BiConsumer<CreativeModeTab.ItemDisplayParameters, CreativeModeTab.Output>> TAB_EXTRAS = new ArrayList<>();
 
     // ---- Materials ----
     public static final DeferredItem<Item> ALKIMIUM_INGOT = item("alkimium_ingot", p -> new Item(p.rarity(Rarity.RARE)));
@@ -125,7 +127,10 @@ public final class PARegistry {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.primalartifice"))
             .icon(() -> new ItemStack(BISMUTH_INGOT.get()))
-            .displayItems((params, out) -> TAB_ITEMS.forEach(i -> out.accept(i.get())))
+            .displayItems((params, out) -> {
+                TAB_ITEMS.forEach(i -> out.accept(i.get()));
+                TAB_EXTRAS.forEach(x -> x.accept(params, out));
+            })
             .build());
 
     private PARegistry() {
@@ -149,6 +154,7 @@ public final class PARegistry {
     static void register(IEventBus bus) {
         com.primalartifice.alkimium.PAAlkimium.init(bus);
         com.primalartifice.mirror.PAMirror.init(bus);
+        com.primalartifice.accretion.PAAccretion.init(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);

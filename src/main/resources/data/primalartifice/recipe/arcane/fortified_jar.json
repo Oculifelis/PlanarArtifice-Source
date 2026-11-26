@@ -1,0 +1,26 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 12
+    }
+  ],
+  "vis": 750,
+  "pattern": [
+    "gpg",
+    "gjg",
+    "ggg"
+  ],
+  "key": {
+    "g": "#c:glass_panes",
+    "p": "primalartifice:alkimium_plate",
+    "j": "thaumaturge:jar_normal"
+  },
+  "result": {
+    "id": "primalartifice:fortified_jar"
+  },
+  "research": {
+    "entry": "primalartifice:fortified_jar"
+  }
+}

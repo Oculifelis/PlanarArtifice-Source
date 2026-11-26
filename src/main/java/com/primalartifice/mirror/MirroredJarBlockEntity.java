@@ -44,7 +44,17 @@ public class MirroredJarBlockEntity extends AbstractBlockEntityJar {
     private void share(MirroredJarPool pool) {
         MirroredJarPool.Contents mine = MirroredJarPool.Contents.of(aspectKey(), amount());
         MirroredJarPool.Contents shared = pool.get(link);
-        if (shared == null || !mine.equals(seen)) {
+        if (shared == null) {
+            pool.put(link, mine);
+            seen = mine;
+        } else if (seen == null) {
+            // Just placed, loaded or relinked: take what the link already holds instead of overwriting it.
+            if (!shared.equals(mine)) {
+                setStorageContents(shared.aspect().orElse(null), shared.amount());
+                setChangedAndSync();
+            }
+            seen = shared;
+        } else if (!mine.equals(seen)) {
             pool.put(link, mine);
             seen = mine;
         } else if (!shared.equals(mine)) {

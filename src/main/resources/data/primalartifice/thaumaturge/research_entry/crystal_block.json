@@ -1,0 +1,133 @@
+{
+  "category": "primalartifice:planar_artifice",
+  "name": "research.primalartifice.crystal_block.title",
+  "parents": [
+    "primalartifice:planar_artifice"
+  ],
+  "column": 3,
+  "row": 2,
+  "icons": [
+    "primalartifice:crystal_block"
+  ],
+  "stages": [
+    {
+      "text": "research.primalartifice.crystal_block.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:aer"
+            }
+          },
+          "amount": 1
+        },
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:terra"
+            }
+          },
+          "amount": 1
+        },
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:ignis"
+            }
+          },
+          "amount": 1
+        },
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:aqua"
+            }
+          },
+          "amount": 1
+        },
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:ordo"
+            }
+          },
+          "amount": 1
+        },
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:perditio"
+            }
+          },
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.primalartifice.crystal_block.stage_1",
+      "recipes": [
+        "primalartifice:arcane/crystal_block/aer",
+        "primalartifice:arcane/crystal_block/alienis",
+        "primalartifice:arcane/crystal_block/alkimia",
+        "primalartifice:arcane/crystal_block/aqua",
+        "primalartifice:arcane/crystal_block/auram",
+        "primalartifice:arcane/crystal_block/aversio",
+        "primalartifice:arcane/crystal_block/bestia",
+        "primalartifice:arcane/crystal_block/cognitio",
+        "primalartifice:arcane/crystal_block/desiderium",
+        "primalartifice:arcane/crystal_block/exanimis",
+        "primalartifice:arcane/crystal_block/fabrico",
+        "primalartifice:arcane/crystal_block/gelum",
+        "primalartifice:arcane/crystal_block/herba",
+        "primalartifice:arcane/crystal_block/humanus",
+        "primalartifice:arcane/crystal_block/ignis",
+        "primalartifice:arcane/crystal_block/instrumentum",
+        "primalartifice:arcane/crystal_block/lux",
+        "primalartifice:arcane/crystal_block/machina",
+        "primalartifice:arcane/crystal_block/metallum",
+        "primalartifice:arcane/crystal_block/mortuus",
+        "primalartifice:arcane/crystal_block/motus",
+        "primalartifice:arcane/crystal_block/ordo",
+        "primalartifice:arcane/crystal_block/perditio",
+        "primalartifice:arcane/crystal_block/permutatio",
+        "primalartifice:arcane/crystal_block/potentia",
+        "primalartifice:arcane/crystal_block/praecantatio",
+        "primalartifice:arcane/crystal_block/praemunio",
+        "primalartifice:arcane/crystal_block/sensus",
+        "primalartifice:arcane/crystal_block/spiritus",
+        "primalartifice:arcane/crystal_block/tenebrae",
+        "primalartifice:arcane/crystal_block/terra",
+        "primalartifice:arcane/crystal_block/vacuos",
+        "primalartifice:arcane/crystal_block/victus",
+        "primalartifice:arcane/crystal_block/vinculum",
+        "primalartifice:arcane/crystal_block/vitium",
+        "primalartifice:arcane/crystal_block/vitreus",
+        "primalartifice:arcane/crystal_block/volatus"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    }
+  ],
+  "complexity": 1
+}
