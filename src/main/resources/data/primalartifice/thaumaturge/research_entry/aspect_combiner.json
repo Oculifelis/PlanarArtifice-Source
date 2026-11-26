@@ -1,0 +1,75 @@
+{
+  "category": "primalartifice:planar_artifice",
+  "name": "research.primalartifice.aspect_combiner.title",
+  "parents": [
+    "primalartifice:alkimium_centrifuge",
+    "thaumaturge:centrifuge"
+  ],
+  "column": 7,
+  "row": 1,
+  "icons": [
+    "primalartifice:aspect_combiner"
+  ],
+  "stages": [
+    {
+      "text": "research.primalartifice.aspect_combiner.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": [
+            "thaumaturge:centrifuge"
+          ],
+          "amount": 1
+        },
+        {
+          "items": [
+            "primalartifice:alkimium_ingot"
+          ],
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": [
+            "thaumaturge:phial"
+          ],
+          "amount": 1,
+          "components": {
+            "thaumaturge:aspects": [
+              {
+                "aspect": "thaumaturge:permutatio",
+                "amount": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "research.primalartifice.aspect_combiner.stage_1",
+      "recipes": [
+        "primalartifice:infusion/aspect_combiner"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 3
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

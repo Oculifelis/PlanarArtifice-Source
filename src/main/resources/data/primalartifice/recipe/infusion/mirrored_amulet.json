@@ -14,10 +14,16 @@
       "amount": 40
     }
   ],
-  "catalyst": "thaumaturge:amulet_fancy",
+  "catalyst": {
+    "item": "thaumaturge:amulet_fancy"
+  },
   "components": [
-    "thaumaturge:mirror",
-    "minecraft:ender_pearl"
+    {
+      "item": "thaumaturge:mirror"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    }
   ],
   "instability": 6,
   "research": {

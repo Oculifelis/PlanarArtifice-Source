@@ -14,12 +14,22 @@
       "amount": 12
     }
   ],
-  "catalyst": "primalartifice:wand_cap_bismuth_inert",
+  "catalyst": {
+    "item": "primalartifice:wand_cap_bismuth_inert"
+  },
   "components": [
-    "thaumaturge:fabric",
-    "thaumaturge:filter",
-    "thaumaturge:morphic_resonator",
-    "thaumaturge:fabric"
+    {
+      "item": "thaumaturge:fabric"
+    },
+    {
+      "item": "thaumaturge:filter"
+    },
+    {
+      "item": "thaumaturge:morphic_resonator"
+    },
+    {
+      "item": "thaumaturge:fabric"
+    }
   ],
   "instability": 3,
   "research": {

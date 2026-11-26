@@ -10,7 +10,9 @@
       "amount": 20
     }
   ],
-  "catalyst": "#c:ingots/thaumium",
+  "catalyst": {
+    "tag": "c:ingots/thaumium"
+  },
   "research": {
     "entry": "primalartifice:bismuth"
   },

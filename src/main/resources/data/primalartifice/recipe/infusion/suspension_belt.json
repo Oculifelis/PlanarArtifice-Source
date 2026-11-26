@@ -26,23 +26,39 @@
       "amount": 75
     }
   ],
-  "catalyst": "thaumaturge:girdle_fancy",
+  "catalyst": {
+    "item": "thaumaturge:girdle_fancy"
+  },
   "components": [
-    "minecraft:feather",
-    "thaumaturge:cloud_ring",
-    "minecraft:sugar",
-    "thaumaturge:alumentum",
-    "thaumaturge:levitator",
-    "thaumaturge:paving_stone_barrier",
-    "minecraft:piston",
     {
-      "neoforge:ingredient_type": "neoforge:components",
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "thaumaturge:cloud_ring"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "thaumaturge:alumentum"
+    },
+    {
+      "item": "thaumaturge:levitator"
+    },
+    {
+      "item": "thaumaturge:paving_stone_barrier"
+    },
+    {
+      "item": "minecraft:piston"
+    },
+    {
       "items": "thaumaturge:essentia_crystal",
       "components": {
         "thaumaturge:crystal_aspect": {
           "aspect": "thaumaturge:aer"
         }
-      }
+      },
+      "type": "neoforge:components"
     }
   ],
   "instability": 6,

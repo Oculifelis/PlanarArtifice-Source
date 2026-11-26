@@ -36,7 +36,7 @@ public class EtherealGlassBlock extends PAGlassBlock implements EntityBlock {
         if (entity == null || !(level.getBlockEntity(pos) instanceof EtherealGlassBlockEntity glass) || glass.aspects().isEmpty()) {
             return false;
         }
-        AspectList carried = entity.typeHolder().getData(AspectDataMaps.ENTITY_ASPECTS);
+        AspectList carried = entity.getType().builtInRegistryHolder().getData(AspectDataMaps.ENTITY_ASPECTS);
         if (carried == null) {
             return false;
         }
@@ -54,19 +54,19 @@ public class EtherealGlassBlock extends PAGlassBlock implements EntityBlock {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof EtherealGlassBlockEntity glass) || !EssentiaCrystalAccess.isConfigured(stack)) {
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         Holder<IAspect> aspect = EssentiaCrystalAccess.aspect(stack);
         if (!level.isClientSide() && aspect != null && aspect.unwrapKey().isPresent()) {
             if (glass.add(aspect.unwrapKey().get())) {
                 level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.8f, 1.2f);
-                player.sendOverlayMessage(Component.translatable("primalartifice.glass_ethereal.added", Component.translatable("aspect." + aspect.unwrapKey().get().identifier().toLanguageKey())));
+                player.displayClientMessage(Component.translatable("primalartifice.glass_ethereal.added", Component.translatable("aspect." + aspect.unwrapKey().get().location().toLanguageKey())), true);
             }
         }
-        return InteractionResult.SUCCESS;
+        return net.minecraft.world.ItemInteractionResult.SUCCESS;
     }
 
     @Override
@@ -75,7 +75,7 @@ public class EtherealGlassBlock extends PAGlassBlock implements EntityBlock {
             if (!level.isClientSide()) {
                 glass.clear();
                 level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS, 0.8f, 0.8f);
-                player.sendOverlayMessage(Component.translatable("primalartifice.glass_ethereal.cleared"));
+                player.displayClientMessage(Component.translatable("primalartifice.glass_ethereal.cleared"), true);
             }
             return InteractionResult.SUCCESS;
         }

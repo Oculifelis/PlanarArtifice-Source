@@ -10,12 +10,22 @@
       "amount": 25
     }
   ],
-  "catalyst": "primalartifice:glass_cutter",
+  "catalyst": {
+    "item": "primalartifice:glass_cutter"
+  },
   "components": [
-    "#c:gems/amber",
-    "#c:ingots/alkimium",
-    "#c:gems/amber",
-    "#c:ingots/alkimium"
+    {
+      "tag": "c:gems/amber"
+    },
+    {
+      "tag": "c:ingots/alkimium"
+    },
+    {
+      "tag": "c:gems/amber"
+    },
+    {
+      "tag": "c:ingots/alkimium"
+    }
   ],
   "instability": 2,
   "research": {

@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [],
+  "vis": 30,
+  "pattern": [
+    "g g",
+    " a ",
+    "g g"
+  ],
+  "key": {
+    "g": {
+      "item": "thaumaturge:plank_greatwood"
+    },
+    "a": {
+      "tag": "thaumaturge:nitors"
+    }
+  },
+  "result": {
+    "id": "primalartifice:crystal_lamp"
+  },
+  "research": {
+    "entry": "primalartifice:crystal_lamp"
+  }
+}

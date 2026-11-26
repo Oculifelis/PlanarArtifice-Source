@@ -1,0 +1,8 @@
+{
+  "parent": "thaumaturge:block/jar_normal",
+  "textures": {
+    "side": "primalartifice:block/jar_side_fortified",
+    "top": "primalartifice:block/jar_top_fortified",
+    "particle": "primalartifice:block/jar_side_fortified"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 6
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:water_bucket"
+  },
+  "result": {
+    "id": "primalartifice:crystal_water_bucket"
+  },
+  "research": {
+    "entry": "primalartifice:crystal_water"
+  }
+}

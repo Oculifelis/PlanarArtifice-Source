@@ -8,7 +8,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 /**
@@ -29,9 +28,9 @@ public class MirromirousGearItem extends Item implements IVisDiscountGear, ICuri
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-        tooltip.accept(Component.translatable("tooltip.primalartifice." + BuiltInRegistries.ITEM.getKey(this).getPath())
+    public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("tooltip.primalartifice." + BuiltInRegistries.ITEM.getKey(this).getPath())
                 .withStyle(ChatFormatting.GRAY));
-        tooltip.accept(Component.translatable("tooltip.primalartifice.vis_discount", visDiscount).withStyle(ChatFormatting.DARK_PURPLE));
+        tooltip.add(Component.translatable("tooltip.primalartifice.vis_discount", visDiscount).withStyle(ChatFormatting.DARK_PURPLE));
     }
 }

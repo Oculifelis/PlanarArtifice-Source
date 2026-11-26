@@ -27,8 +27,12 @@
     }
   ],
   "key": {
-    "B": "#c:plates/bismuth",
-    "M": "thaumaturge:mirrored_glass"
+    "B": {
+      "tag": "c:plates/bismuth"
+    },
+    "M": {
+      "item": "thaumaturge:mirrored_glass"
+    }
   },
   "pattern": [
     "B",

@@ -3,10 +3,6 @@
     "description": {
       "translate": "pack.primalartifice.extra_aspects"
     },
-    "min_format": 84,
-    "max_format": [
-      101,
-      1
-    ]
+    "pack_format": 48
   }
 }

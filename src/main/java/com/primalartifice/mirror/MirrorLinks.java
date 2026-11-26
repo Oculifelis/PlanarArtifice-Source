@@ -34,7 +34,7 @@ public final class MirrorLinks {
             stack.set(TTDataComponents.MIRROR_LINK.get(), here);
         }
         level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8f, unlink ? 0.7f : 1.4f);
-        player.sendOverlayMessage(Component.translatable(unlink ? "primalartifice.mirror.unlinked" : "primalartifice.mirror.linked"));
+        player.displayClientMessage(Component.translatable(unlink ? "primalartifice.mirror.unlinked" : "primalartifice.mirror.linked"), true);
     }
 
     /** The linked mirror, if its chunk is loaded. */
@@ -69,7 +69,7 @@ public final class MirrorLinks {
         } else {
             BlockPos p = link.pos();
             tooltip.accept(Component.translatable("tooltip.primalartifice.mirror_linked", p.getX(), p.getY(), p.getZ(),
-                    link.dimension().identifier().toString()).withStyle(ChatFormatting.DARK_AQUA));
+                    link.dimension().location().toString()).withStyle(ChatFormatting.DARK_AQUA));
         }
     }
 }

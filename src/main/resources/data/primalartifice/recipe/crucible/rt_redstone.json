@@ -6,7 +6,9 @@
       "amount": 5
     }
   ],
-  "catalyst": "minecraft:gunpowder",
+  "catalyst": {
+    "item": "minecraft:gunpowder"
+  },
   "research": {
     "entry": "primalartifice:reagent_transmutation"
   },

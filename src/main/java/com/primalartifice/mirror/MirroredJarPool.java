@@ -12,7 +12,9 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.saveddata.SavedDataType;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 
 /** The essentia every set of linked Mirrored Jars shares, kept with the overworld saved data. */
 public final class MirroredJarPool extends SavedData {
@@ -29,7 +31,8 @@ public final class MirroredJarPool extends SavedData {
 
     private static final Codec<MirroredJarPool> CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Contents.CODEC)
             .xmap(MirroredJarPool::new, p -> p.pools);
-    public static final SavedDataType<MirroredJarPool> TYPE = new SavedDataType<>(PrimalArtifice.id("mirrored_jars"), MirroredJarPool::new, CODEC);
+    public static final SavedData.Factory<MirroredJarPool> FACTORY = new SavedData.Factory<>(MirroredJarPool::new, MirroredJarPool::load, null);
+    private static final String NAME = PrimalArtifice.MODID + "_mirrored_jars";
 
     private final Map<UUID, Contents> pools;
 
@@ -42,7 +45,19 @@ public final class MirroredJarPool extends SavedData {
     }
 
     public static MirroredJarPool get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(TYPE);
+        return server.overworld().getDataStorage().computeIfAbsent(FACTORY, NAME);
+    }
+
+    private static MirroredJarPool load(CompoundTag tag, HolderLookup.Provider registries) {
+        return CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), tag.get("pools"))
+                .result().orElseGet(MirroredJarPool::new);
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), this)
+                .result().ifPresent(t -> tag.put("pools", t));
+        return tag;
     }
 
     public Contents get(UUID link) {

@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "#c:ingots/bismuth"
+    {
+      "tag": "c:ingots/bismuth"
+    }
   ],
   "result": {
     "id": "primalartifice:bismuth_nugget",

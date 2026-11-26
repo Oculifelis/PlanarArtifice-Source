@@ -10,9 +10,13 @@
       "amount": 150
     }
   ],
-  "catalyst": "minecraft:book",
+  "catalyst": {
+    "item": "minecraft:book"
+  },
   "components": [
-    "thaumaturge:hand_mirror"
+    {
+      "item": "thaumaturge:hand_mirror"
+    }
   ],
   "instability": 4,
   "research": {
@@ -22,7 +26,9 @@
     "id": "minecraft:enchanted_book",
     "components": {
       "minecraft:stored_enchantments": {
-        "primalartifice:mirrored": 1
+        "levels": {
+          "primalartifice:mirrored": 1
+        }
       }
     }
   }

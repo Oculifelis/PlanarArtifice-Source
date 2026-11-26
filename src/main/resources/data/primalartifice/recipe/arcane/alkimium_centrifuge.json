@@ -11,10 +11,18 @@
     }
   ],
   "key": {
-    "T": "thaumaturge:tube",
-    "M": "thaumaturge:morphic_resonator",
-    "*": "primalartifice:alkimic_construct",
-    "A": "thaumaturge:mechanism_complex"
+    "T": {
+      "item": "thaumaturge:tube"
+    },
+    "M": {
+      "item": "thaumaturge:morphic_resonator"
+    },
+    "*": {
+      "item": "primalartifice:alkimic_construct"
+    },
+    "A": {
+      "item": "thaumaturge:mechanism_complex"
+    }
   },
   "pattern": [
     " T ",

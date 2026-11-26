@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "#c:storage_blocks/alkimium"
+    {
+      "tag": "c:storage_blocks/alkimium"
+    }
   ],
   "result": {
     "id": "primalartifice:alkimium_ingot",

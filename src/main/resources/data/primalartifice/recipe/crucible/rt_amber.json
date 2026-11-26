@@ -6,7 +6,9 @@
       "amount": 10
     }
   ],
-  "catalyst": "thaumaturge:quicksilver",
+  "catalyst": {
+    "item": "thaumaturge:quicksilver"
+  },
   "research": {
     "entry": "primalartifice:reagent_transmutation"
   },

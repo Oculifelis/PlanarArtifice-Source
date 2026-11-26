@@ -3,5 +3,13 @@
   "textures": {
     "layer0": "primalartifice:block/flawless_mirrorframe",
     "layer1": "thaumaturge:block/mirrorpane"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "primalartifice:linked": 1.0
+      },
+      "model": "primalartifice:item/flawless_mirror_on"
+    }
+  ]
 }

@@ -6,7 +6,9 @@
       "amount": 10
     }
   ],
-  "catalyst": "#c:ingots/bismuth",
+  "catalyst": {
+    "tag": "c:ingots/bismuth"
+  },
   "research": {
     "entry": "primalartifice:metal_transmutation"
   },

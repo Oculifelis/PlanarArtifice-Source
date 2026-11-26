@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "children": {
+    "base": {
+      "parent": "primalartifice:block/aspect_combiner"
+    },
+    "rotor": {
+      "parent": "primalartifice:block/aspect_combiner_rotor"
+    }
+  },
+  "textures": {
+    "particle": "primalartifice:block/aspect_combiner_model"
+  }
+}

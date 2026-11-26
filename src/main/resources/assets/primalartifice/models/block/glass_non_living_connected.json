@@ -1,0 +1,13 @@
+{
+  "loader": "primalartifice:connected",
+  "connects_to": "#primalartifice:connects/glass_non_living",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "all": "primalartifice:block/glass_non_living",
+    "horizontal": "primalartifice:block/glass_non_living_ctm_horizontal",
+    "vertical": "primalartifice:block/glass_non_living_ctm_vertical",
+    "corners": "primalartifice:block/glass_non_living_ctm_corners",
+    "inner": "primalartifice:block/glass_non_living_ctm_inner",
+    "particle": "primalartifice:block/glass_non_living"
+  }
+}

@@ -7,9 +7,15 @@
     "  S"
   ],
   "key": {
-    "I": "#c:ingots/iron",
-    "Q": "#c:gems/quartz",
-    "S": "#c:rods/wooden"
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
   },
   "result": {
     "id": "primalartifice:glass_cutter"

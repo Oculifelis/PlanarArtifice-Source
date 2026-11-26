@@ -14,8 +14,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.nbt.NbtOps;
 
 /** The aspects set into a pane of Ethereal Glass, synced to clients so collision matches on both sides. */
 public class EtherealGlassBlockEntity extends BlockEntity {
@@ -53,16 +52,18 @@ public class EtherealGlassBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(ValueOutput out) {
-        super.saveAdditional(out);
-        out.store("aspects", CODEC, List.copyOf(aspects));
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        CODEC.encodeStart(NbtOps.INSTANCE, List.copyOf(aspects)).result().ifPresent(t -> tag.put("aspects", t));
     }
 
     @Override
-    protected void loadAdditional(ValueInput in) {
-        super.loadAdditional(in);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         aspects.clear();
-        in.read("aspects", CODEC).ifPresent(aspects::addAll);
+        if (tag.contains("aspects")) {
+            CODEC.parse(NbtOps.INSTANCE, tag.get("aspects")).result().ifPresent(aspects::addAll);
+        }
     }
 
     @Override

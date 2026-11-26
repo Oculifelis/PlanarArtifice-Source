@@ -22,7 +22,7 @@ public abstract class BlockEntitySmelterMixin {
     private boolean speedBoost;
 
     /** Same cycle as the smelter's own hand-over to alembics: every {@code ventInterval} ticks, 20% sooner with a speed boost. */
-    @Inject(method = "serverTick", at = @At("TAIL"))
+    @Inject(method = "serverTick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V", at = @At("TAIL"))
     private void primalartifice$alkimiumPump(ServerLevel server, BlockPos pos, BlockState state, CallbackInfo ci) {
         BlockEntitySmelter self = (BlockEntitySmelter) (Object) this;
         if (self.essentiaStock.isEmpty()) {

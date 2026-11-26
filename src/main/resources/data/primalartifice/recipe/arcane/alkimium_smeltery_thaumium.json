@@ -7,10 +7,18 @@
     }
   ],
   "key": {
-    "A": "#c:plates/alkimium",
-    "#": "primalartifice:alkimium_smeltery",
-    "T": "#c:plates/thaumium",
-    "*": "primalartifice:alkimic_construct"
+    "A": {
+      "tag": "c:plates/alkimium"
+    },
+    "#": {
+      "item": "primalartifice:alkimium_smeltery"
+    },
+    "T": {
+      "tag": "c:plates/thaumium"
+    },
+    "*": {
+      "item": "primalartifice:alkimic_construct"
+    }
   },
   "pattern": [
     "A#A",

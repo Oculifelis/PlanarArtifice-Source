@@ -18,12 +18,22 @@
       "amount": 150
     }
   ],
-  "catalyst": "thaumaturge:primordial_pearl",
+  "catalyst": {
+    "item": "thaumaturge:primordial_pearl"
+  },
   "components": [
-    "#c:storage_blocks/bismuth",
-    "thaumaturge:focus_3",
-    "#c:storage_blocks/bismuth",
-    "minecraft:nether_star"
+    {
+      "tag": "c:storage_blocks/bismuth"
+    },
+    {
+      "item": "thaumaturge:focus_3"
+    },
+    {
+      "tag": "c:storage_blocks/bismuth"
+    },
+    {
+      "item": "minecraft:nether_star"
+    }
   ],
   "instability": 10,
   "research": {

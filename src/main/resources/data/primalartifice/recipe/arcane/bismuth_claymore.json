@@ -27,8 +27,12 @@
     }
   ],
   "key": {
-    "B": "#c:ingots/bismuth",
-    "T": "#c:ingots/thaumium"
+    "B": {
+      "tag": "c:ingots/bismuth"
+    },
+    "T": {
+      "tag": "c:ingots/thaumium"
+    }
   },
   "pattern": [
     " B ",

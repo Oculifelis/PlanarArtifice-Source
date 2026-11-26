@@ -55,13 +55,13 @@ public final class PAMirror {
     private static final UnaryOperator<Block.Properties> CHEST = p -> p.mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD);
 
     public static final DeferredBlock<BlockMirror> FLAWLESS_MIRROR = PARegistry.BLOCKS.registerBlock("flawless_mirror",
-            p -> new BlockMirror(p, false), MIRROR);
+            p -> new BlockMirror(p, false), MIRROR.apply(Block.Properties.of()));
     public static final DeferredBlock<BlockMirror> FLAWLESS_MIRROR_ESSENTIA = PARegistry.BLOCKS.registerBlock("flawless_mirror_essentia",
-            p -> new BlockMirror(p, true), MIRROR);
+            p -> new BlockMirror(p, true), MIRROR.apply(Block.Properties.of()));
     public static final DeferredItem<ItemBlockMirror> FLAWLESS_MIRROR_ITEM = PARegistry.item("flawless_mirror",
-            p -> new ItemBlockMirror(FLAWLESS_MIRROR.get(), p.useBlockDescriptionPrefix().rarity(Rarity.EPIC)));
+            p -> new ItemBlockMirror(FLAWLESS_MIRROR.get(), p.rarity(Rarity.EPIC)));
     public static final DeferredItem<ItemBlockMirror> FLAWLESS_MIRROR_ESSENTIA_ITEM = PARegistry.item("flawless_mirror_essentia",
-            p -> new ItemBlockMirror(FLAWLESS_MIRROR_ESSENTIA.get(), p.useBlockDescriptionPrefix().rarity(Rarity.EPIC)));
+            p -> new ItemBlockMirror(FLAWLESS_MIRROR_ESSENTIA.get(), p.rarity(Rarity.EPIC)));
 
     public static final List<DeferredBlock<BlockHungryChest>> STARVING_CHESTS = List.of(
             PARegistry.block("starving_chest_small", BlockHungryChest::new, CHEST, Rarity.UNCOMMON),
@@ -70,11 +70,11 @@ public final class PAMirror {
             PARegistry.block("starving_chest_huge", BlockHungryChest::new, CHEST, Rarity.RARE));
 
     public static final DeferredBlock<MirroredJarBlock> MIRRORED_JAR = PARegistry.BLOCKS.registerBlock("mirrored_jar", MirroredJarBlock::new,
-            p -> p.mapColor(MapColor.NONE).strength(0.3f).sound(SoundType.GLASS).noOcclusion());
+            Block.Properties.of().mapColor(MapColor.NONE).strength(0.3f).sound(SoundType.GLASS).noOcclusion());
     public static final DeferredItem<MirroredJarItem> MIRRORED_JAR_ITEM = PARegistry.item("mirrored_jar",
-            p -> new MirroredJarItem(MIRRORED_JAR.get(), p.useBlockDescriptionPrefix().rarity(Rarity.RARE)));
+            p -> new MirroredJarItem(MIRRORED_JAR.get(), p.rarity(Rarity.RARE)));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MirroredJarBlockEntity>> MIRRORED_JAR_BE =
-            PARegistry.BLOCK_ENTITIES.register("mirrored_jar", () -> new BlockEntityType<>(MirroredJarBlockEntity::new, MIRRORED_JAR.get()));
+            PARegistry.BLOCK_ENTITIES.register("mirrored_jar", () -> BlockEntityType.Builder.of(MirroredJarBlockEntity::new, MIRRORED_JAR.get()).build(null));
 
     public static final DeferredItem<MirromirousGearItem> SUSPENSION_BELT = PARegistry.item("suspension_belt",
             p -> new MirromirousGearItem(p.stacksTo(1).rarity(Rarity.RARE), 5));
@@ -104,7 +104,7 @@ public final class PAMirror {
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(EssentiaCapabilities.TRANSPORT, MIRRORED_JAR_BE.get(), (be, side) -> be);
+        EssentiaCapabilities.registerConduit(event, MIRRORED_JAR_BE.get(), (be, side) -> be);
         event.registerBlockEntity(EssentiaCapabilities.STORAGE, MIRRORED_JAR_BE.get(), (be, side) -> be.storage(side));
     }
 }

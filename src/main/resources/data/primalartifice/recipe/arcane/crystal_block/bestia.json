@@ -1,0 +1,32 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [],
+  "vis": 10,
+  "pattern": [
+    "ccc",
+    "ccc",
+    "ccc"
+  ],
+  "key": {
+    "c": {
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:bestia"
+        }
+      },
+      "type": "neoforge:components"
+    }
+  },
+  "result": {
+    "id": "primalartifice:crystal_block",
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:bestia"
+      }
+    }
+  },
+  "research": {
+    "entry": "primalartifice:crystal_block"
+  }
+}

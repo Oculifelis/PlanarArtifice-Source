@@ -14,12 +14,22 @@
       "amount": 25
     }
   ],
-  "catalyst": "thaumaturge:hungry_chest",
+  "catalyst": {
+    "item": "thaumaturge:hungry_chest"
+  },
   "components": [
-    "thaumaturge:filter",
-    "#c:plates/bismuth",
-    "minecraft:hopper",
-    "#c:plates/bismuth"
+    {
+      "item": "thaumaturge:filter"
+    },
+    {
+      "tag": "c:plates/bismuth"
+    },
+    {
+      "item": "minecraft:hopper"
+    },
+    {
+      "tag": "c:plates/bismuth"
+    }
   ],
   "instability": 3,
   "research": {

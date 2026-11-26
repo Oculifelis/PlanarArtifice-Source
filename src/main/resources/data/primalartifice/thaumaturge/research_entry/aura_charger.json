@@ -1,0 +1,84 @@
+{
+  "category": "primalartifice:planar_artifice",
+  "name": "research.primalartifice.aura_charger.title",
+  "parents": [
+    "primalartifice:aspect_combiner"
+  ],
+  "column": 7,
+  "row": 2,
+  "icons": [
+    "primalartifice:aura_charger"
+  ],
+  "stages": [
+    {
+      "text": "research.primalartifice.aura_charger.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": [
+            "primalartifice:aspect_combiner"
+          ],
+          "amount": 1
+        },
+        {
+          "items": [
+            "primalartifice:bismuth_nugget"
+          ],
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": [
+            "thaumaturge:phial"
+          ],
+          "amount": 1,
+          "components": {
+            "thaumaturge:aspects": [
+              {
+                "aspect": "thaumaturge:auram",
+                "amount": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "research.primalartifice.aura_charger.stage_1",
+      "recipes": [
+        "primalartifice:infusion/aura_charger"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 3
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

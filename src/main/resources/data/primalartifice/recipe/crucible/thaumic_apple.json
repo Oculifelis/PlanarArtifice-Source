@@ -18,7 +18,9 @@
       "amount": 20
     }
   ],
-  "catalyst": "minecraft:golden_apple",
+  "catalyst": {
+    "item": "minecraft:golden_apple"
+  },
   "research": {
     "entry": "primalartifice:thaumic_apple"
   },

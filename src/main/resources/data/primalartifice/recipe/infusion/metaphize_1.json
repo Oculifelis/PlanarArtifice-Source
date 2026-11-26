@@ -10,10 +10,16 @@
       "amount": 80
     }
   ],
-  "catalyst": "minecraft:book",
+  "catalyst": {
+    "item": "minecraft:book"
+  },
   "components": [
-    "thaumaturge:jar_brain",
-    "thaumaturge:vis_resonator"
+    {
+      "item": "thaumaturge:jar_brain"
+    },
+    {
+      "item": "thaumaturge:vis_resonator"
+    }
   ],
   "instability": 4,
   "research": {
@@ -23,7 +29,9 @@
     "id": "minecraft:enchanted_book",
     "components": {
       "minecraft:stored_enchantments": {
-        "primalartifice:metaphize": 1
+        "levels": {
+          "primalartifice:metaphize": 1
+        }
       }
     }
   }

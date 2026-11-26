@@ -2,7 +2,7 @@ package com.primalartifice;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
@@ -12,16 +12,13 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import org.slf4j.Logger;
 
-/** Planar Artifice (Thaumcraft 6 addon for 1.12.2), reimplemented as a Thaumaturge addon for NeoForge 26.1.2. */
+/** Planar Artifice (Thaumcraft 6 addon for 1.12.2), reimplemented as a Thaumaturge addon for NeoForge 1.21.1. */
 @Mod(PrimalArtifice.MODID)
 public final class PrimalArtifice {
     public static final String MODID = "primalartifice";
-    /** The mod id before the 2026-11-14 rename; see {@link LegacyIds}. */
-    public static final String LEGACY_MODID = "planarartifice";
     public static final Logger LOG = LogUtils.getLogger();
 
     public PrimalArtifice(IEventBus modBus, Dist dist) {
-        LegacyIds.register(modBus);
         PARegistry.register(modBus);
         PAEvents.register();
         modBus.addListener(PrimalArtifice::addPacks);
@@ -36,12 +33,8 @@ public final class PrimalArtifice {
                 Component.translatable("pack.primalartifice.extra_aspects.title"), PackSource.FEATURE, false, Pack.Position.TOP);
     }
 
-    public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(MODID, path);
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
     }
 
-    /** The same path under the old mod id. */
-    public static Identifier legacyId(String path) {
-        return Identifier.fromNamespaceAndPath(LEGACY_MODID, path);
-    }
 }

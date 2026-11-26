@@ -17,7 +17,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
@@ -47,7 +46,7 @@ public class GlassCutterItem extends Item {
         ItemStack stack = context.getItemInHand();
         if (vis && !hasEnergy(stack)) {
             if (player != null && !context.getLevel().isClientSide()) {
-                player.sendOverlayMessage(Component.translatable("primalartifice.glass_cutter.empty"));
+                player.displayClientMessage(Component.translatable("primalartifice.glass_cutter.empty"), true);
             }
             return InteractionResult.FAIL;
         }
@@ -70,6 +69,11 @@ public class GlassCutterItem extends Item {
         return InteractionResult.SUCCESS;
     }
 
+    @Override
+    public boolean isValidRepairItem(ItemStack stack, ItemStack repair) {
+        return !vis && repair.is(net.neoforged.neoforge.common.Tags.Items.GEMS_QUARTZ);
+    }
+
     private static boolean hasEnergy(ItemStack stack) {
         return stack.getOrDefault(PAComponents.CUTTER_ENERGY.get(), 0) > 0 || RechargeAccess.getCharge(stack) > 0;
     }
@@ -84,7 +88,7 @@ public class GlassCutterItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-        tooltip.accept(Component.translatable("tooltip.primalartifice.glass_cutter").withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("tooltip.primalartifice.glass_cutter").withStyle(ChatFormatting.GRAY));
     }
 }

@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "tex": "primalartifice:block/aura_charger_model",
+    "particle": "primalartifice:block/aura_charger_model"
+  },
+  "elements": [
+    {
+      "name": "aura_charger:shape1",
+      "from": [
+        6.5,
+        0.0,
+        6.5
+      ],
+      "to": [
+        9.5,
+        4.0,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            1.5,
+            6.0,
+            3.5
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            1.5,
+            4.5,
+            3.5
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            1.5,
+            3.0,
+            3.5
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            1.5,
+            1.5,
+            3.5
+          ],
+          "texture": "#tex"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            0.0,
+            3.0,
+            1.5
+          ],
+          "texture": "#tex"
+        },
+        "down": {
+          "uv": [
+            3.0,
+            1.5,
+            4.5,
+            0.0
+          ],
+          "texture": "#tex"
+        }
+      }
+    }
+  ]
+}

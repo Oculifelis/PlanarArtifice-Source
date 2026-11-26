@@ -18,13 +18,25 @@
       "amount": 75
     }
   ],
-  "catalyst": "thaumaturge:mirror_essentia",
+  "catalyst": {
+    "item": "thaumaturge:mirror_essentia"
+  },
   "components": [
-    "thaumaturge:primordial_pearl",
-    "#c:ingots/alkimium",
-    "#c:plates/bismuth",
-    "#c:ingots/alkimium",
-    "#c:plates/bismuth"
+    {
+      "item": "thaumaturge:primordial_pearl"
+    },
+    {
+      "tag": "c:ingots/alkimium"
+    },
+    {
+      "tag": "c:plates/bismuth"
+    },
+    {
+      "tag": "c:ingots/alkimium"
+    },
+    {
+      "tag": "c:plates/bismuth"
+    }
   ],
   "instability": 9,
   "research": {

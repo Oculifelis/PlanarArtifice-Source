@@ -7,11 +7,21 @@
     }
   ],
   "key": {
-    "A": "#c:plates/alkimium",
-    "C": "thaumaturge:crucible",
-    "#": "#c:cobblestones",
-    "F": "minecraft:furnace",
-    "*": "primalartifice:alkimic_construct"
+    "A": {
+      "tag": "c:plates/alkimium"
+    },
+    "C": {
+      "item": "thaumaturge:crucible"
+    },
+    "#": {
+      "tag": "c:cobblestones"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "*": {
+      "item": "primalartifice:alkimic_construct"
+    }
   },
   "pattern": [
     "ACA",

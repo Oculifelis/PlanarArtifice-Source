@@ -35,7 +35,7 @@ public class MirroredJarBlock extends AbstractBlockJar {
     }
 
     @Override
-    protected BlockEntityType<? extends AbstractBlockEntityJar> jarType() {
+    public BlockEntityType<? extends AbstractBlockEntityJar> jarType() {
         return PAMirror.MIRRORED_JAR_BE.get();
     }
 
@@ -50,7 +50,7 @@ public class MirroredJarBlock extends AbstractBlockJar {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!stack.is(PAMirror.MIRRORED_JAR_ITEM.get()) || player.isShiftKeyDown()) {
             return super.useItemOn(stack, state, level, pos, player, hand, hit);
         }
@@ -61,8 +61,8 @@ public class MirroredJarBlock extends AbstractBlockJar {
                 jar.setLink(link);
             }
             stack.set(PAComponents.JAR_LINK.get(), link);
-            player.sendOverlayMessage(Component.translatable("primalartifice.mirrored_jar.linked"));
+            player.displayClientMessage(Component.translatable("primalartifice.mirrored_jar.linked"), true);
         }
-        return InteractionResult.SUCCESS;
+        return net.minecraft.world.ItemInteractionResult.SUCCESS;
     }
 }

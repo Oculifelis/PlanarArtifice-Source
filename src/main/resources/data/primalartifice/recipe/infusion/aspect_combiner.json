@@ -1,0 +1,63 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 30
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 15
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:centrifuge"
+  },
+  "components": [
+    {
+      "item": "primalartifice:alkimium_nugget"
+    },
+    {
+      "item": "primalartifice:alkimium_nugget"
+    },
+    {
+      "item": "primalartifice:alkimium_nugget"
+    },
+    {
+      "item": "thaumaturge:mechanism_complex"
+    },
+    {
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:permutatio"
+        }
+      },
+      "type": "neoforge:components"
+    },
+    {
+      "item": "thaumaturge:filter"
+    },
+    {
+      "item": "thaumaturge:plate_brass"
+    },
+    {
+      "item": "thaumaturge:alumentum"
+    }
+  ],
+  "instability": 6,
+  "result": {
+    "id": "primalartifice:aspect_combiner"
+  },
+  "research": {
+    "entry": "primalartifice:aspect_combiner"
+  }
+}

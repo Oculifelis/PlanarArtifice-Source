@@ -5,7 +5,9 @@
     "III"
   ],
   "key": {
-    "I": "#c:ingots/bismuth"
+    "I": {
+      "tag": "c:ingots/bismuth"
+    }
   },
   "result": {
     "id": "primalartifice:bismuth_plate",

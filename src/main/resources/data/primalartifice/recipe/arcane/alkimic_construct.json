@@ -15,10 +15,18 @@
     }
   ],
   "key": {
-    "A": "#c:plates/alkimium",
-    "V": "thaumaturge:tube_valve",
-    "T": "thaumaturge:tube",
-    "P": "thaumaturge:plank_silverwood"
+    "A": {
+      "tag": "c:plates/alkimium"
+    },
+    "V": {
+      "item": "thaumaturge:tube_valve"
+    },
+    "T": {
+      "item": "thaumaturge:tube"
+    },
+    "P": {
+      "item": "thaumaturge:plank_silverwood"
+    }
   },
   "pattern": [
     "AVA",

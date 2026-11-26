@@ -14,7 +14,9 @@
       "amount": 20
     }
   ],
-  "catalyst": "minecraft:spider_eye",
+  "catalyst": {
+    "item": "minecraft:spider_eye"
+  },
   "research": {
     "entry": "primalartifice:reagent_transmutation"
   },

@@ -14,12 +14,22 @@
       "amount": 100
     }
   ],
-  "catalyst": "primalartifice:starving_chest_large",
+  "catalyst": {
+    "item": "primalartifice:starving_chest_large"
+  },
   "components": [
-    "thaumaturge:filter",
-    "#c:plates/bismuth",
-    "minecraft:hopper",
-    "#c:plates/bismuth"
+    {
+      "item": "thaumaturge:filter"
+    },
+    {
+      "tag": "c:plates/bismuth"
+    },
+    {
+      "item": "minecraft:hopper"
+    },
+    {
+      "tag": "c:plates/bismuth"
+    }
   ],
   "instability": 12,
   "research": {

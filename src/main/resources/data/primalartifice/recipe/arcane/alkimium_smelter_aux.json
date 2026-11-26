@@ -11,12 +11,24 @@
     }
   ],
   "key": {
-    "S": "thaumaturge:plank_silverwood",
-    "T": "thaumaturge:tube_filter",
-    "A": "#c:plates/alkimium",
-    "*": "primalartifice:alkimic_construct",
-    "I": "#c:plates/iron",
-    "#": "thaumaturge:bellows"
+    "S": {
+      "item": "thaumaturge:plank_silverwood"
+    },
+    "T": {
+      "item": "thaumaturge:tube_filter"
+    },
+    "A": {
+      "tag": "c:plates/alkimium"
+    },
+    "*": {
+      "item": "primalartifice:alkimic_construct"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "#": {
+      "item": "thaumaturge:bellows"
+    }
   },
   "pattern": [
     "STS",

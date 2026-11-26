@@ -18,15 +18,15 @@ public abstract class BlockEntityMirrorBaseMixin {
         return ((BlockEntityMirrorBase) (Object) this).getBlockState().getBlock().builtInRegistryHolder().getData(PAMirror.MIRROR_STABILITY);
     }
 
-    @Redirect(method = "shedExcess", at = @At(value = "INVOKE",
+    @Redirect(method = "checkInstability", at = @At(value = "INVOKE",
             target = "Lcom/leclowndu93150/thaumaturge/content/device/mirror/BlockEntityMirrorBase;instabilityThreshold()I"))
     private int primalartifice$threshold(BlockEntityMirrorBase mirror) {
         PAMirror.MirrorStability stability = primalartifice$stability();
         return stability != null ? stability.fluxThreshold() : ((BlockEntityMirrorBaseAccessor) mirror).primalartifice$instabilityThreshold();
     }
 
-    @ModifyConstant(method = "decayStress", constant = @Constant(longValue = 100L))
-    private long primalartifice$decayInterval(long interval) {
+    @ModifyConstant(method = "checkInstability", constant = @Constant(intValue = 100))
+    private int primalartifice$decayInterval(int interval) {
         PAMirror.MirrorStability stability = primalartifice$stability();
         return stability != null ? stability.decayInterval() : interval;
     }

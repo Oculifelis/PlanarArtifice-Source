@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "children": {
+    "base": {
+      "parent": "primalartifice:block/crystal_bore"
+    },
+    "rotor": {
+      "parent": "primalartifice:block/crystal_bore_rotor"
+    }
+  },
+  "textures": {
+    "particle": "primalartifice:block/crystal_bore_model"
+  }
+}

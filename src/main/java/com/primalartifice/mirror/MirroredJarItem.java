@@ -10,7 +10,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
@@ -21,22 +20,22 @@ public class MirroredJarItem extends JarItem {
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!player.isShiftKeyDown() || !stack.has(PAComponents.JAR_LINK.get())) {
             return super.use(level, player, hand);
         }
         if (!level.isClientSide()) {
             stack.remove(PAComponents.JAR_LINK.get());
-            player.sendOverlayMessage(Component.translatable("primalartifice.mirrored_jar.cleared"));
+            player.displayClientMessage(Component.translatable("primalartifice.mirrored_jar.cleared"), true);
         }
-        return InteractionResult.SUCCESS;
+        return net.minecraft.world.InteractionResultHolder.success(stack);
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-        super.appendHoverText(stack, context, display, tooltip, flag);
-        tooltip.accept(Component.translatable(stack.has(PAComponents.JAR_LINK.get())
+    public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        tooltip.add(Component.translatable(stack.has(PAComponents.JAR_LINK.get())
                 ? "tooltip.primalartifice.mirrored_jar.linked" : "tooltip.primalartifice.mirrored_jar.unlinked").withStyle(ChatFormatting.GRAY));
     }
 }

@@ -11,17 +11,23 @@
     }
   ],
   "catalyst": {
-    "neoforge:ingredient_type": "neoforge:components",
     "items": "minecraft:enchanted_book",
     "components": {
       "minecraft:stored_enchantments": {
-        "primalartifice:metaphize": 1
+        "levels": {
+          "primalartifice:metaphize": 1
+        }
       }
-    }
+    },
+    "type": "neoforge:components"
   },
   "components": [
-    "thaumaturge:jar_brain",
-    "thaumaturge:vis_resonator"
+    {
+      "item": "thaumaturge:jar_brain"
+    },
+    {
+      "item": "thaumaturge:vis_resonator"
+    }
   ],
   "instability": 6,
   "research": {
@@ -31,7 +37,9 @@
     "id": "minecraft:enchanted_book",
     "components": {
       "minecraft:stored_enchantments": {
-        "primalartifice:metaphize": 2
+        "levels": {
+          "primalartifice:metaphize": 2
+        }
       }
     }
   }

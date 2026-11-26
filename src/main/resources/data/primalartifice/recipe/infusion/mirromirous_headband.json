@@ -14,16 +14,34 @@
       "amount": 125
     }
   ],
-  "catalyst": "thaumaturge:curiosity_band",
+  "catalyst": {
+    "item": "thaumaturge:curiosity_band"
+  },
   "components": [
-    "#c:plates/bismuth",
-    "minecraft:enchanted_book",
-    "#c:plates/bismuth",
-    "minecraft:enchanted_book",
-    "#c:plates/bismuth",
-    "minecraft:enchanted_book",
-    "#c:plates/bismuth",
-    "minecraft:enchanted_book"
+    {
+      "tag": "c:plates/bismuth"
+    },
+    {
+      "item": "minecraft:enchanted_book"
+    },
+    {
+      "tag": "c:plates/bismuth"
+    },
+    {
+      "item": "minecraft:enchanted_book"
+    },
+    {
+      "tag": "c:plates/bismuth"
+    },
+    {
+      "item": "minecraft:enchanted_book"
+    },
+    {
+      "tag": "c:plates/bismuth"
+    },
+    {
+      "item": "minecraft:enchanted_book"
+    }
   ],
   "instability": 7,
   "research": {

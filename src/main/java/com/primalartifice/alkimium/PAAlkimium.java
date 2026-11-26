@@ -21,9 +21,10 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.equipment.EquipmentAsset;
-import net.minecraft.world.item.equipment.EquipmentAssets;
-import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -59,21 +60,18 @@ public final class PAAlkimium {
             AlkimiumCentrifugeBlock::new, FITTING, Rarity.UNCOMMON);
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AlkimiumCentrifugeBlockEntity>> CENTRIFUGE_BE =
-            PARegistry.BLOCK_ENTITIES.register("alkimium_centrifuge", () -> new BlockEntityType<>(AlkimiumCentrifugeBlockEntity::new, CENTRIFUGE.get()));
+            PARegistry.BLOCK_ENTITIES.register("alkimium_centrifuge", () -> BlockEntityType.Builder.of(AlkimiumCentrifugeBlockEntity::new, CENTRIFUGE.get()).build(null));
 
     /** Helmet from the original's Alkimium armour material: 3 armour, 2 toughness, 275 durability, enchantability 20. */
-    public static final ResourceKey<EquipmentAsset> GOGGLES_ASSET =
-            ResourceKey.create(EquipmentAssets.ROOT_ID, PrimalArtifice.id("alkimium_goggles"));
-    public static final DeferredItem<AlkimiumGogglesItem> GOGGLES = PARegistry.item("alkimium_goggles", p -> new AlkimiumGogglesItem(p
-            .stacksTo(1).durability(275).enchantable(20).rarity(Rarity.RARE)
-            .component(net.minecraft.core.component.DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD)
-                    .setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER).setAsset(GOGGLES_ASSET).build())
-            .component(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE)
-            .repairable(com.primalartifice.PATags.ALKIMIUM_INGOTS)
-            .attributes(ItemAttributeModifiers.builder()
-                    .add(Attributes.ARMOR, new AttributeModifier(PrimalArtifice.id("alkimium_goggles"), 3.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HEAD)
-                    .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(PrimalArtifice.id("alkimium_goggles"), 2.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HEAD)
-                    .build())));
+    public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, PrimalArtifice.MODID);
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ALKIMIUM_ARMOR = ARMOR_MATERIALS.register("alkimium",
+            () -> new ArmorMaterial(java.util.Map.of(ArmorItem.Type.HELMET, 3, ArmorItem.Type.CHESTPLATE, 3, ArmorItem.Type.LEGGINGS, 3,
+                    ArmorItem.Type.BOOTS, 3, ArmorItem.Type.BODY, 3), 20, SoundEvents.ARMOR_EQUIP_LEATHER,
+                    () -> Ingredient.of(com.primalartifice.PATags.ALKIMIUM_INGOTS),
+                    List.of(new ArmorMaterial.Layer(PrimalArtifice.id("alkimium_goggles"))), 2.0f, 0.0f));
+    public static final DeferredItem<AlkimiumGogglesItem> GOGGLES = PARegistry.item("alkimium_goggles", p -> new AlkimiumGogglesItem(ALKIMIUM_ARMOR, p
+            .stacksTo(1).durability(275).rarity(Rarity.RARE)
+            .component(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE)));
 
     public static final DeferredRegister<GolemMaterial> GOLEM_MATERIALS = DeferredRegister.create(GolemMaterial.REGISTRY_KEY, PrimalArtifice.MODID);
     /** Original stats: 13 health, 12 armour, 4 damage; light, fireproof, blastproof and fragile. */
@@ -87,6 +85,7 @@ public final class PAAlkimium {
 
     /** Loads this class (so its entries join the registers) and hooks its events. */
     public static void init(IEventBus bus) {
+        ARMOR_MATERIALS.register(bus);
         GOLEM_MATERIALS.register(bus);
         bus.addListener(PAAlkimium::addSmelterBlocks);
         bus.addListener(PAAlkimium::registerCapabilities);

@@ -18,16 +18,34 @@
       "amount": 75
     }
   ],
-  "catalyst": "thaumaturge:goggles_revealing",
+  "catalyst": {
+    "item": "thaumaturge:goggles_revealing"
+  },
   "components": [
-    "thaumaturge:quicksilver",
-    "#c:plates/alkimium",
-    "thaumaturge:quicksilver",
-    "#c:plates/alkimium",
-    "thaumaturge:resonator",
-    "#c:plates/alkimium",
-    "thaumaturge:quicksilver",
-    "#c:plates/alkimium"
+    {
+      "item": "thaumaturge:quicksilver"
+    },
+    {
+      "tag": "c:plates/alkimium"
+    },
+    {
+      "item": "thaumaturge:quicksilver"
+    },
+    {
+      "tag": "c:plates/alkimium"
+    },
+    {
+      "item": "thaumaturge:resonator"
+    },
+    {
+      "tag": "c:plates/alkimium"
+    },
+    {
+      "item": "thaumaturge:quicksilver"
+    },
+    {
+      "tag": "c:plates/alkimium"
+    }
   ],
   "instability": 4,
   "research": {

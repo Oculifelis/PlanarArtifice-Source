@@ -14,8 +14,9 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 
 /**
  * Works like Thaumaturge's centrifuge (draws one compound from the tube below every 5 ticks, spins it for 39 ticks,
@@ -52,14 +53,13 @@ public class AlkimiumCentrifugeBlockEntity extends AbstractSyncedBlockEntity imp
     }
 
     private void draw() {
-        IEssentiaTransport below = EssentiaFlowHandler.transport(level, worldPosition.below(), Direction.UP);
-        if (below == null || !below.canOutputTo(Direction.UP) || below.getEssentiaAmount(Direction.UP) <= 0
-                || below.getSuctionAmount(Direction.UP) >= getSuctionAmount(Direction.DOWN)
-                || getSuctionAmount(Direction.DOWN) < below.getMinimumSuction()) {
+        com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit below =
+                EssentiaFlowHandler.conduit(level, worldPosition.below(), Direction.UP);
+        if (below == null || !below.releasesOn(Direction.UP) || below.heldAmount(Direction.UP) <= 0) {
             return;
         }
-        Holder<IAspect> type = below.getEssentiaType(Direction.UP);
-        if (type != null && !type.value().isPrimal() && below.takeEssentia(type, 1, Direction.UP) == 1) {
+        Holder<IAspect> type = below.heldAspect(Direction.UP);
+        if (type != null && !type.value().isPrimal() && below.extract(type, 1, Direction.UP, false) == 1) {
             start(type);
         }
     }
@@ -149,19 +149,23 @@ public class AlkimiumCentrifugeBlockEntity extends AbstractSyncedBlockEntity imp
     }
 
     @Override
-    protected void saveAdditional(ValueOutput out) {
-        super.saveAdditional(out);
-        out.storeNullable("input", KEY, input);
-        out.store("output", KEY.listOf(), List.copyOf(output));
-        out.putInt("process", process);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        if (input != null) {
+            KEY.encodeStart(NbtOps.INSTANCE, input).result().ifPresent(t -> tag.put("input", t));
+        }
+        KEY.listOf().encodeStart(NbtOps.INSTANCE, List.copyOf(output)).result().ifPresent(t -> tag.put("output", t));
+        tag.putInt("process", process);
     }
 
     @Override
-    protected void loadAdditional(ValueInput in) {
-        super.loadAdditional(in);
-        input = in.read("input", KEY).orElse(null);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        input = tag.contains("input") ? KEY.parse(NbtOps.INSTANCE, tag.get("input")).result().orElse(null) : null;
         output.clear();
-        in.read("output", KEY.listOf()).ifPresent(output::addAll);
-        process = in.getIntOr("process", 0);
+        if (tag.contains("output")) {
+            KEY.listOf().parse(NbtOps.INSTANCE, tag.get("output")).result().ifPresent(output::addAll);
+        }
+        process = tag.getInt("process");
     }
 }

@@ -6,7 +6,9 @@
       "amount": 10
     }
   ],
-  "catalyst": "thaumaturge:amber",
+  "catalyst": {
+    "item": "thaumaturge:amber"
+  },
   "research": {
     "entry": "primalartifice:reagent_transmutation"
   },

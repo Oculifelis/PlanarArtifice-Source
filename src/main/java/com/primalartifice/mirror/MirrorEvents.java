@@ -120,7 +120,7 @@ public final class MirrorEvents {
         if (kept < 1) {
             return;
         }
-        orb.setValue(orb.getValue() - kept);
+        ((com.primalartifice.mixin.ExperienceOrbAccessor) orb).primalartifice$setValue(orb.getValue() - kept);
         float roll = player.getRandom().nextFloat();
         if (roll < 0.1f * kept) {
             ResearchGrants.grantConvertedKnowledge(player, KnowledgeType.THEORY, 2);

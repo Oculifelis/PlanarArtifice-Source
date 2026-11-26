@@ -1,0 +1,8 @@
+{
+  "sources": [
+    { "type": "minecraft:single", "resource": "primalartifice:entity/chest/starving_chest_small" },
+    { "type": "minecraft:single", "resource": "primalartifice:entity/chest/starving_chest_medium" },
+    { "type": "minecraft:single", "resource": "primalartifice:entity/chest/starving_chest_large" },
+    { "type": "minecraft:single", "resource": "primalartifice:entity/chest/starving_chest_huge" }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "category": "primalartifice:planar_artifice",
+  "name": "research.primalartifice.crystal_lamp.title",
+  "parents": [
+    "primalartifice:crystal_block"
+  ],
+  "column": 3,
+  "row": 3,
+  "icons": [
+    "primalartifice:crystal_lamp"
+  ],
+  "stages": [
+    {
+      "text": "research.primalartifice.crystal_lamp.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": [
+            "thaumaturge:essentia_crystal"
+          ],
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:lux"
+            }
+          }
+        },
+        {
+          "items": [
+            "thaumaturge:plank_greatwood"
+          ],
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.primalartifice.crystal_lamp.stage_1",
+      "recipes": [
+        "primalartifice:arcane/crystal_lamp"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 3
+    }
+  ],
+  "complexity": 3
+}

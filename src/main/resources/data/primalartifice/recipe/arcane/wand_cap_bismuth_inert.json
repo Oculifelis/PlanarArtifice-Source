@@ -27,7 +27,9 @@
     }
   ],
   "key": {
-    "N": "#c:nuggets/bismuth"
+    "N": {
+      "tag": "c:nuggets/bismuth"
+    }
   },
   "pattern": [
     "NNN",

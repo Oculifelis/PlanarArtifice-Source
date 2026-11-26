@@ -1,0 +1,13 @@
+{
+  "loader": "primalartifice:connected",
+  "connects_to": "#primalartifice:connects/glass_clear",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "all": "primalartifice:block/glass_clear",
+    "horizontal": "primalartifice:block/glass_clear_ctm_horizontal",
+    "vertical": "primalartifice:block/glass_clear_ctm_vertical",
+    "corners": "primalartifice:block/glass_clear_ctm_corners",
+    "inner": "primalartifice:block/glass_clear_ctm_inner",
+    "particle": "primalartifice:block/glass_clear"
+  }
+}

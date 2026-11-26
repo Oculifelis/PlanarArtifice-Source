@@ -7,10 +7,18 @@
     }
   ],
   "key": {
-    "L": "thaumaturge:log_greatwood",
-    "J": "thaumaturge:jar_normal",
-    "M": "thaumaturge:mirror_essentia",
-    "S": "#c:slime_balls"
+    "L": {
+      "item": "thaumaturge:log_greatwood"
+    },
+    "J": {
+      "item": "thaumaturge:jar_normal"
+    },
+    "M": {
+      "item": "thaumaturge:mirror_essentia"
+    },
+    "S": {
+      "tag": "c:slime_balls"
+    }
   },
   "pattern": [
     "LJL",

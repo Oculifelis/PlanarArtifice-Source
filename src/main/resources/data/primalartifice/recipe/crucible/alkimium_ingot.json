@@ -10,7 +10,9 @@
       "amount": 10
     }
   ],
-  "catalyst": "#c:ingots/brass",
+  "catalyst": {
+    "tag": "c:ingots/brass"
+  },
   "research": {
     "entry": "primalartifice:alkimium"
   },

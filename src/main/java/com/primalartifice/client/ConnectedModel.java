@@ -1,34 +1,45 @@
 package com.primalartifice.client;
 
-import com.mojang.blaze3d.platform.Transparency;
-import com.mojang.math.Quadrant;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
-import net.minecraft.client.renderer.block.dispatch.BlockModelRotation;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import java.util.function.Function;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.block.model.BlockElementFace;
+import net.minecraft.client.renderer.block.model.BlockFaceUV;
+import net.minecraft.client.renderer.block.model.FaceBakery;
+import net.minecraft.client.renderer.block.model.ItemOverrides;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.BlockModelRotation;
+import net.minecraft.client.resources.model.Material;
 import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.ResolvableModel;
-import net.minecraft.client.resources.model.SimpleModelWrapper;
-import net.minecraft.client.resources.model.cuboid.FaceBakery;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.resources.model.geometry.QuadCollection;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.GsonHelper;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
-import net.neoforged.neoforge.client.model.ExtraFaceData;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
+import net.neoforged.neoforge.client.ChunkRenderTypeSet;
+import net.neoforged.neoforge.client.RenderTypeGroup;
+import net.neoforged.neoforge.client.model.IDynamicBakedModel;
+import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.client.model.data.ModelProperty;
+import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
+import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
+import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
 import org.joml.Vector3f;
 
 /**
@@ -38,20 +49,16 @@ import org.joml.Vector3f;
  * (top/bottom frame only), {@code vertical} (left/right frame only), {@code corners} (inner-corner pixels only) and
  * {@code inner} (no frame).
  *
- * <p>Blockstate JSON: {@code {"type": "primalartifice:connected", "connects_to": "#ns:tag", "textures": {...}}}.
- * A neighbour joins when it is in {@code connects_to} and its own face on that side is not covered by the same tag.
- *
- * <p>The render layer comes from the textures, as for a plain cube in 26.1: the transparency of all five tiles together
- * (so a block never splits across layers), or translucent when a texture sets {@code force_translucent}. A tile whose
- * texture is missing falls back to {@code all}, so the block looks like the plain frame until its CTM art is in.
+ * <p>Block model JSON: {@code {"loader": "primalartifice:connected", "connects_to": "#ns:tag", "render_type": ...,
+ * "textures": {"all", "horizontal", "vertical", "corners", "inner"}}}. A neighbour joins when it is in
+ * {@code connects_to} and its own face on that side is not covered by the same tag. A tile whose texture is missing
+ * falls back to {@code all}.
  */
-public final class ConnectedModel implements DynamicBlockStateModel {
-    // Quadrant tile, in the order of Textures' fields.
+public final class ConnectedModel implements IDynamicBakedModel {
+    private static final ModelProperty<Long> KEY = new ModelProperty<>();
+    private static final String[] TILES = {"all", "horizontal", "vertical", "corners", "inner"};
     private static final int ALL = 0, HORIZONTAL = 1, VERTICAL = 2, CORNERS = 3, INNER = 4;
-    /**
-     * 5^i: the place value of quadrant i (face * 4 + quadrant) in a part key. Base 5, not 3-bit fields: 24 x 3 bits is
-     * 72 bits, which wraps round in a long and crashed L-bends in Magia Naturalis before 0.8.2 (5^24 fits in 56 bits).
-     */
+    /** 5^i: the place value of quadrant i (face * 4 + quadrant) in a key; 5^24 fits in a long. */
     private static final long[] POW5 = new long[24];
 
     static {
@@ -64,39 +71,92 @@ public final class ConnectedModel implements DynamicBlockStateModel {
     private final TagKey<Block> connectsTo;
     /** [face][quadrant][tile]: quadrants are top-left, top-right, bottom-left, bottom-right as the texture reads. */
     private final BakedQuad[][][] quads;
-    private final Material.Baked particle;
-    private final Map<Long, BlockStateModelPart> parts = new ConcurrentHashMap<>();
+    private final TextureAtlasSprite particle;
+    private final RenderTypeGroup group;
+    private final ChunkRenderTypeSet renderTypes;
+    private final boolean ao;
+    private final Map<Long, List<List<BakedQuad>>> faces = new ConcurrentHashMap<>();
 
-    private ConnectedModel(TagKey<Block> connectsTo, BakedQuad[][][] quads, Material.Baked particle) {
+    private ConnectedModel(TagKey<Block> connectsTo, BakedQuad[][][] quads, TextureAtlasSprite particle,
+                           RenderTypeGroup group, boolean ao) {
         this.connectsTo = connectsTo;
         this.quads = quads;
         this.particle = particle;
+        this.group = group;
+        this.renderTypes = group.isEmpty() ? null : ChunkRenderTypeSet.of(group.block());
+        this.ao = ao;
     }
 
     @Override
-    public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random,
-                             List<BlockStateModelPart> out) {
-        out.add(part(key(level, pos)));
+    public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData modelData) {
+        return ModelData.builder().with(KEY, key(level, pos)).build();
     }
 
     @Override
-    public void collectParts(RandomSource random, List<BlockStateModelPart> out) {
-        out.add(part(0L));
+    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource rand, ModelData data, RenderType renderType) {
+        if (side == null) {
+            return List.of();
+        }
+        Long key = data.get(KEY);
+        return faces(key == null ? 0L : key).get(side.ordinal());
+    }
+
+    private List<List<BakedQuad>> faces(long key) {
+        return faces.computeIfAbsent(key, k -> {
+            BakedQuad[][] out = new BakedQuad[6][4];
+            for (Direction face : Direction.values()) {
+                for (int i = 0; i < 4; i++) {
+                    out[face.ordinal()][i] = quads[face.ordinal()][i][(int) (k / POW5[face.ordinal() * 4 + i] % 5)];
+                }
+            }
+            return java.util.Arrays.stream(out).map(List::of).toList();
+        });
     }
 
     @Override
-    public Object createGeometryKey(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
-        return new GeometryKey(this, key(level, pos));
+    public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource rand, ModelData data) {
+        return renderTypes != null ? renderTypes : IDynamicBakedModel.super.getRenderTypes(state, rand, data);
     }
 
     @Override
-    public Material.Baked particleMaterial() {
+    public List<RenderType> getRenderTypes(ItemStack stack, boolean fabulous) {
+        return group.isEmpty() ? IDynamicBakedModel.super.getRenderTypes(stack, fabulous)
+                : List.of(fabulous ? group.entityFabulous() : group.entity());
+    }
+
+    @Override
+    public boolean useAmbientOcclusion() {
+        return ao;
+    }
+
+    @Override
+    public boolean isGui3d() {
+        return true;
+    }
+
+    @Override
+    public boolean usesBlockLight() {
+        return true;
+    }
+
+    @Override
+    public boolean isCustomRenderer() {
+        return false;
+    }
+
+    @Override
+    public TextureAtlasSprite getParticleIcon() {
         return particle;
     }
 
     @Override
-    public int materialFlags() {
-        return part(0L).materialFlags();
+    public ItemOverrides getOverrides() {
+        return ItemOverrides.EMPTY;
+    }
+
+    @Override
+    public ItemTransforms getTransforms() {
+        return ItemTransforms.NO_TRANSFORMS;
     }
 
     /** One base-5 digit per quadrant (its tile), 24 quadrants; 0 is the full frame everywhere. */
@@ -118,18 +178,6 @@ public final class ConnectedModel implements DynamicBlockStateModel {
 
     private boolean joins(BlockAndTintGetter level, BlockPos at, Direction face) {
         return level.getBlockState(at).is(connectsTo) && !level.getBlockState(at.relative(face)).is(connectsTo);
-    }
-
-    private BlockStateModelPart part(long key) {
-        return parts.computeIfAbsent(key, k -> {
-            QuadCollection.Builder builder = new QuadCollection.Builder();
-            for (Direction face : Direction.values()) {
-                for (int q = 0; q < 4; q++) {
-                    builder.addCulledFace(face, quads[face.ordinal()][q][(int) (k / POW5[face.ordinal() * 4 + q] % 5)]);
-                }
-            }
-            return new SimpleModelWrapper(builder.build(), true, particle);
-        });
     }
 
     /** The world direction that is "up" on the face's texture (vanilla's default face UVs). */
@@ -163,75 +211,50 @@ public final class ConnectedModel implements DynamicBlockStateModel {
         };
     }
 
-    private record GeometryKey(ConnectedModel model, long key) {
-    }
-
-    public record Textures(Material all, Material horizontal, Material vertical, Material corners, Material inner) {
-        static final MapCodec<Textures> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                Material.CODEC.fieldOf("all").forGetter(Textures::all),
-                Material.CODEC.fieldOf("horizontal").forGetter(Textures::horizontal),
-                Material.CODEC.fieldOf("vertical").forGetter(Textures::vertical),
-                Material.CODEC.fieldOf("corners").forGetter(Textures::corners),
-                Material.CODEC.fieldOf("inner").forGetter(Textures::inner)
-        ).apply(i, Textures::new));
-
-        List<Material> inOrder() {
-            return List.of(all, horizontal, vertical, corners, inner);
-        }
-    }
-
-    public record Unbaked(TagKey<Block> connectsTo, Textures textures) implements CustomUnbakedBlockStateModel {
-        public static final MapCodec<Unbaked> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                TagKey.hashedCodec(Registries.BLOCK).fieldOf("connects_to").forGetter(Unbaked::connectsTo),
-                Textures.CODEC.fieldOf("textures").forGetter(Unbaked::textures)
-        ).apply(i, Unbaked::new));
-
+    public record Unbaked(TagKey<Block> connectsTo) implements IUnbakedGeometry<Unbaked> {
         @Override
-        public MapCodec<Unbaked> codec() {
-            return CODEC;
-        }
-
-        @Override
-        public void resolveDependencies(ResolvableModel.Resolver resolver) {
-        }
-
-        @Override
-        public BlockStateModel bake(ModelBaker baker) {
-            List<Material> materials = textures.inOrder();
-            Material.Baked[] baked = new Material.Baked[materials.size()];
-            for (int t = 0; t < baked.length; t++) {
-                Material m = materials.get(t);
-                baked[t] = baker.materials().get(m, () -> "connected " + connectsTo.location() + " " + m.sprite());
+        public BakedModel bake(IGeometryBakingContext context, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter,
+                               ModelState modelState, ItemOverrides overrides) {
+            TextureAtlasSprite[] sprites = new TextureAtlasSprite[TILES.length];
+            for (int t = 0; t < TILES.length; t++) {
+                sprites[t] = spriteGetter.apply(context.getMaterial(TILES[t]));
             }
             // A tile whose texture is not there yet shows the full frame instead of the missing-texture checkerboard.
-            for (int t = 1; t < baked.length; t++) {
-                if (baked[t].sprite().contents().name().equals(MissingTextureAtlasSprite.getLocation())) {
-                    baked[t] = baked[ALL];
+            for (int t = 1; t < sprites.length; t++) {
+                if (sprites[t].contents().name().equals(MissingTextureAtlasSprite.getLocation())) {
+                    sprites[t] = sprites[ALL];
                 }
             }
-            // One layer for the whole block: the transparency of every tile together.
-            Transparency transparency = Transparency.NONE;
-            for (Material.Baked b : baked) {
-                transparency = transparency.or(b.forceTranslucent() ? Transparency.TRANSLUCENT
-                        : b.sprite().contents().computeTransparency(0, 0, 1, 1));
-            }
-            BakedQuad.MaterialInfo[] infos = new BakedQuad.MaterialInfo[baked.length];
-            for (int t = 0; t < baked.length; t++) {
-                infos[t] = baker.interner().materialInfo(BakedQuad.MaterialInfo.of(baked[t], transparency, -1, true, 0, true));
-            }
-            BakedQuad[][][] quads = new BakedQuad[6][4][baked.length];
+            FaceBakery bakery = new FaceBakery();
+            BakedQuad[][][] quads = new BakedQuad[6][4][sprites.length];
             for (Direction face : Direction.values()) {
                 for (int q = 0; q < 4; q++) {
                     float u0 = (q & 1) * 8, v0 = (q >> 1) * 8;
                     Vector3f[] c = corners(face, u0, v0, u0 + 8, v0 + 8);
-                    for (int t = 0; t < baked.length; t++) {
-                        quads[face.ordinal()][q][t] = FaceBakery.bakeQuad(baker.interner(), c[0], c[1],
-                                FaceBakery.defaultFaceUV(c[0], c[1], face), Quadrant.R0, infos[t], face,
-                                BlockModelRotation.IDENTITY, null, ExtraFaceData.DEFAULT);
+                    BlockElementFace element = new BlockElementFace(face, -1, "",
+                            new BlockFaceUV(new float[]{u0, v0, u0 + 8, v0 + 8}, 0));
+                    for (int t = 0; t < sprites.length; t++) {
+                        quads[face.ordinal()][q][t] = bakery.bakeQuad(c[0], c[1], element, sprites[t], face,
+                                BlockModelRotation.X0_Y0, null, true);
                     }
                 }
             }
-            return new ConnectedModel(connectsTo, quads, baked[ALL]);
+            ResourceLocation hint = context.getRenderTypeHint();
+            RenderTypeGroup group = hint == null ? RenderTypeGroup.EMPTY : context.getRenderType(hint);
+            return new ConnectedModel(connectsTo, quads, sprites[ALL], group, context.useAmbientOcclusion());
+        }
+    }
+
+    public static final class Loader implements IGeometryLoader<Unbaked> {
+        public static final Loader INSTANCE = new Loader();
+
+        @Override
+        public Unbaked read(JsonObject json, JsonDeserializationContext ctx) throws JsonParseException {
+            String tag = GsonHelper.getAsString(json, "connects_to");
+            if (tag.startsWith("#")) {
+                tag = tag.substring(1);
+            }
+            return new Unbaked(TagKey.create(Registries.BLOCK, ResourceLocation.parse(tag)));
         }
     }
 }

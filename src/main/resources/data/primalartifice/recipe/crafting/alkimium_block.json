@@ -2,15 +2,33 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "#c:ingots/alkimium",
-    "#c:ingots/alkimium",
-    "#c:ingots/alkimium",
-    "#c:ingots/alkimium",
-    "#c:ingots/alkimium",
-    "#c:ingots/alkimium",
-    "#c:ingots/alkimium",
-    "#c:ingots/alkimium",
-    "#c:ingots/alkimium"
+    {
+      "tag": "c:ingots/alkimium"
+    },
+    {
+      "tag": "c:ingots/alkimium"
+    },
+    {
+      "tag": "c:ingots/alkimium"
+    },
+    {
+      "tag": "c:ingots/alkimium"
+    },
+    {
+      "tag": "c:ingots/alkimium"
+    },
+    {
+      "tag": "c:ingots/alkimium"
+    },
+    {
+      "tag": "c:ingots/alkimium"
+    },
+    {
+      "tag": "c:ingots/alkimium"
+    },
+    {
+      "tag": "c:ingots/alkimium"
+    }
   ],
   "result": {
     "id": "primalartifice:alkimium_block"

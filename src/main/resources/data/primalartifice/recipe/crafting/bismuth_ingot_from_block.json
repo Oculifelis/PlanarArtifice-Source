@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "#c:storage_blocks/bismuth"
+    {
+      "tag": "c:storage_blocks/bismuth"
+    }
   ],
   "result": {
     "id": "primalartifice:bismuth_ingot",

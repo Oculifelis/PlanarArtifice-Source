@@ -1,0 +1,13 @@
+{
+  "loader": "primalartifice:connected",
+  "connects_to": "#primalartifice:connects/glass_ethereal",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "all": "primalartifice:block/glass_ethereal",
+    "horizontal": "primalartifice:block/glass_ethereal_ctm_horizontal",
+    "vertical": "primalartifice:block/glass_ethereal_ctm_vertical",
+    "corners": "primalartifice:block/glass_ethereal_ctm_corners",
+    "inner": "primalartifice:block/glass_ethereal_ctm_inner",
+    "particle": "primalartifice:block/glass_ethereal"
+  }
+}

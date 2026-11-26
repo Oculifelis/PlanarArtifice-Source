@@ -7,10 +7,18 @@
     }
   ],
   "key": {
-    "I": "#c:plates/iron",
-    "A": "#c:plates/alkimium",
-    "F": "thaumaturge:filter",
-    "*": "primalartifice:alkimic_construct"
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "A": {
+      "tag": "c:plates/alkimium"
+    },
+    "F": {
+      "item": "thaumaturge:filter"
+    },
+    "*": {
+      "item": "primalartifice:alkimic_construct"
+    }
   },
   "pattern": [
     "IAI",

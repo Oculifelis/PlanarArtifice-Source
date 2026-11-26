@@ -6,7 +6,7 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * JEI: information pages for the items whose use is not a recipe (glass that lets things through, the cutters, the
@@ -24,7 +24,7 @@ public final class PAJeiPlugin implements IModPlugin {
             "mirrored_amulet", "mirrored_jar", "flawless_mirror", "flawless_mirror_essentia"};
 
     @Override
-    public Identifier getPluginUid() {
+    public ResourceLocation getPluginUid() {
         return PrimalArtifice.id("jei");
     }
 

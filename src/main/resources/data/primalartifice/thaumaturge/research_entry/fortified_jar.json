@@ -1,0 +1,59 @@
+{
+  "category": "primalartifice:planar_artifice",
+  "name": "research.primalartifice.fortified_jar.title",
+  "parents": [
+    "primalartifice:alkimium_applications",
+    "thaumaturge:warded_jars"
+  ],
+  "column": 7,
+  "row": -1,
+  "icons": [
+    "primalartifice:fortified_jar"
+  ],
+  "stages": [
+    {
+      "text": "research.primalartifice.fortified_jar.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": [
+            "thaumaturge:jar_normal"
+          ],
+          "amount": 1
+        },
+        {
+          "items": [
+            "primalartifice:alkimium_plate"
+          ],
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.primalartifice.fortified_jar.stage_1",
+      "recipes": [
+        "primalartifice:arcane/fortified_jar"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 3
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}
