@@ -48,7 +48,8 @@ public class AspectCombinerBlockEntity extends MachineBlockEntity implements IEs
         }
         Optional<Holder.Reference<IAspect>> found = aspects(level).holders().filter(s -> {
             var c = s.value().components();
-            return c.size() == 2 && c.contains(a) && c.contains(b);
+            return c.size() == 2 && ((c.get(0).equals(a) && c.get(1).equals(b))
+                    || (c.get(0).equals(b) && c.get(1).equals(a)));
         }).findFirst();
         return found.orElse(null);
     }
@@ -183,25 +184,35 @@ public class AspectCombinerBlockEntity extends MachineBlockEntity implements IEs
 
     @Override
     public int takeEssentia(Holder<IAspect> type, int amount, Direction side) {
-        if (canOutputTo(side) && amount > 0 && type.equals(output)) {
+        return takeEssentia(type, amount, side, false);
+    }
+
+    @Override
+    public int takeEssentia(Holder<IAspect> type, int amount, Direction side, boolean simulate) {
+        if (!canOutputTo(side) || amount <= 0 || !type.equals(output)) {
+            return 0;
+        }
+        if (!simulate) {
             output = null;
             sync();
-            return 1;
         }
-        return 0;
+        return 1;
+    }
+
+    @Override
+    public int spaceFor(Holder<IAspect> type, Direction side) {
+        return canInputFrom(side) && getEssentiaType(side) == null && canAccept(type) ? 1 : 0;
     }
 
     @Override
     public int addEssentia(Holder<IAspect> type, int amount, Direction side) {
-        if (!canInputFrom(side) || amount <= 0 || !canAccept(type)) {
+        if (amount <= 0 || spaceFor(type, side) == 0) {
             return 0;
         }
-        if (inA == null) {
+        if (side == left()) {
             inA = type;
-        } else if (inB == null) {
-            inB = type;
         } else {
-            return 0;
+            inB = type;
         }
         sync();
         return 1;

@@ -4,7 +4,10 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.primalartifice.PrimalArtifice;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -35,6 +38,7 @@ public final class MirroredJarPool extends SavedData {
     private static final String NAME = PrimalArtifice.MODID + "_mirrored_jars";
 
     private final Map<UUID, Contents> pools;
+    private final Map<UUID, Set<MirroredJarBlockEntity>> loaded = new HashMap<>();
 
     private MirroredJarPool() {
         this(Map.of());
@@ -64,9 +68,32 @@ public final class MirroredJarPool extends SavedData {
         return pools.get(link);
     }
 
-    public void put(UUID link, Contents contents) {
+    void attach(UUID link, MirroredJarBlockEntity jar, Contents initial) {
+        loaded.computeIfAbsent(link, id -> Collections.newSetFromMap(new WeakHashMap<>())).add(jar);
+        Contents shared = get(link);
+        if (shared == null) {
+            put(link, initial);
+        } else {
+            jar.receive(shared);
+        }
+    }
+
+    void detach(UUID link, MirroredJarBlockEntity jar) {
+        Set<MirroredJarBlockEntity> members = loaded.get(link);
+        if (members != null) {
+            members.remove(jar);
+            if (members.isEmpty()) {
+                loaded.remove(link);
+            }
+        }
+    }
+
+    void put(UUID link, Contents contents) {
         if (!contents.equals(pools.put(link, contents))) {
             setDirty();
+            for (MirroredJarBlockEntity jar : loaded.getOrDefault(link, Set.of())) {
+                jar.receive(contents);
+            }
         }
     }
 }

@@ -72,7 +72,13 @@ public final class PATuning {
                     if (!DEFAULTS.containsKey(e.getKey()) || !e.getValue().isJsonPrimitive() || !e.getValue().getAsJsonPrimitive().isNumber()) {
                         PrimalArtifice.LOG.error("Primal Artifice tuning {}: unknown or non-numeric '{}' (skipped)", file, e.getKey());
                     } else {
-                        next.put(e.getKey(), e.getValue().getAsDouble());
+                        double value = e.getValue().getAsDouble();
+                        if (!Double.isFinite(value) || value < 0 || value > Float.MAX_VALUE
+                                || (e.getKey().endsWith("_chance") && value > 1)) {
+                            PrimalArtifice.LOG.error("Primal Artifice tuning {}: invalid value for '{}' (skipped)", file, e.getKey());
+                        } else {
+                            next.put(e.getKey(), value);
+                        }
                     }
                 });
             });

@@ -2,6 +2,10 @@ package com.primalartifice.mirror;
 
 import com.leclowndu93150.thaumaturge.content.essentia.jar.AbstractBlockEntityJar;
 import com.primalartifice.PAComponents;
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentMap;
@@ -10,13 +14,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 
-/**
- * A Thaumaturge jar whose contents are one shared pool with every jar of the same link. Each tick a jar whose
- * contents changed since it last looked writes them to the pool; otherwise it takes what the pool holds.
- */
+/** Linked jars share their contents immediately, including reversible storage transfers. */
 public class MirroredJarBlockEntity extends AbstractBlockEntityJar {
     private UUID link;
-    private MirroredJarPool.Contents seen;
+    private MirroredJarPool pool;
+    private boolean needsSync;
 
     public MirroredJarBlockEntity(BlockPos pos, BlockState state) {
         super(PAMirror.MIRRORED_JAR_BE.get(), pos, state);
@@ -27,46 +29,80 @@ public class MirroredJarBlockEntity extends AbstractBlockEntityJar {
     }
 
     public void setLink(UUID id) {
+        detach();
         link = id;
-        seen = null;
+        attach();
         setChanged();
     }
 
-    public static void tick(Level level, BlockPos pos, BlockState state, MirroredJarBlockEntity jar) {
-        AbstractBlockEntityJar.serverTick(level, pos, state, jar);
-        if (jar.link != null && level.getServer() != null) {
-            jar.share(MirroredJarPool.get(level.getServer()));
+    private MirroredJarPool.Contents contents() {
+        return MirroredJarPool.Contents.of(aspectKey(), amount());
+    }
+
+    private void attach() {
+        if (link != null && pool == null && level instanceof ServerLevel server && !isRemoved()) {
+            pool = MirroredJarPool.get(server.getServer());
+            pool.attach(link, this, contents());
         }
     }
 
-    private void share(MirroredJarPool pool) {
-        MirroredJarPool.Contents mine = MirroredJarPool.Contents.of(aspectKey(), amount());
-        MirroredJarPool.Contents shared = pool.get(link);
-        if (shared == null) {
-            pool.put(link, mine);
-            seen = mine;
-        } else if (seen == null) {
-            // Just placed, loaded or relinked: take what the link already holds instead of overwriting it.
-            if (!shared.equals(mine)) {
-                setStorageContents(shared.aspect().orElse(null), shared.amount());
-                setChangedAndSync();
-            }
-            seen = shared;
-        } else if (!mine.equals(seen)) {
-            pool.put(link, mine);
-            seen = mine;
-        } else if (!shared.equals(mine)) {
-            setStorageContents(shared.aspect().orElse(null), shared.amount());
-            setChangedAndSync();
-            seen = shared;
+    private void detach() {
+        if (pool != null) {
+            pool.detach(link, this);
+            pool = null;
+        }
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        attach();
+    }
+
+    @Override
+    public void setRemoved() {
+        detach();
+        super.setRemoved();
+    }
+
+    @Override
+    public void setChanged() {
+        if (pool != null) {
+            pool.put(link, contents());
+        }
+        super.setChanged();
+    }
+
+    @Override
+    public void setStorageContents(ResourceKey<IAspect> aspect, int amount) {
+        super.setStorageContents(aspect, amount);
+        if (pool != null) {
+            pool.put(link, contents());
+        }
+    }
+
+    void receive(MirroredJarPool.Contents shared) {
+        if (!shared.equals(contents())) {
+            super.setStorageContents(shared.aspect().orElse(null), shared.amount());
+            needsSync = true;
+        }
+    }
+
+    public static void tick(Level level, BlockPos pos, BlockState state, MirroredJarBlockEntity jar) {
+        jar.attach();
+        AbstractBlockEntityJar.serverTick(level, pos, state, jar);
+        if (jar.needsSync) {
+            jar.needsSync = false;
+            jar.replaceContents(jar.aspectKey(), jar.amount());
         }
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        detach();
         super.loadAdditional(tag, registries);
         link = tag.hasUUID("link") ? tag.getUUID("link") : null;
-        seen = null;
+        attach();
     }
 
     @Override
@@ -81,14 +117,16 @@ public class MirroredJarBlockEntity extends AbstractBlockEntityJar {
     public void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         if (link != null) {
+            components.set(TTDataComponents.ESSENTIA_CONTENTS.get(), null);
             components.set(PAComponents.JAR_LINK.get(), link);
         }
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentInput components) {
+        detach();
         super.applyImplicitComponents(components);
         link = components.get(PAComponents.JAR_LINK.get());
-        seen = null;
+        attach();
     }
 }
