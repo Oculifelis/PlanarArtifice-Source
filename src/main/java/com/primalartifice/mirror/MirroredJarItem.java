@@ -2,6 +2,9 @@ package com.primalartifice.mirror;
 
 import com.leclowndu93150.thaumaturge.content.essentia.jar.JarItem;
 import com.primalartifice.PAComponents;
+import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
+import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntityAlembic;
+import net.minecraft.world.item.context.UseOnContext;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -21,12 +24,22 @@ public class MirroredJarItem extends JarItem {
     }
 
     @Override
+    public InteractionResult useOn(UseOnContext context) {
+        if (context.getItemInHand().has(PAComponents.JAR_LINK.get())
+                && context.getLevel().getBlockEntity(context.getClickedPos()) instanceof BlockEntityAlembic) {
+            return place(new net.minecraft.world.item.context.BlockPlaceContext(context));
+        }
+        return super.useOn(context);
+    }
+
+    @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!player.isShiftKeyDown() || !stack.has(PAComponents.JAR_LINK.get())) {
             return super.use(level, player, hand);
         }
         if (!level.isClientSide()) {
+            stack.remove(TTDataComponents.ESSENTIA_CONTENTS.get());
             stack.remove(PAComponents.JAR_LINK.get());
             player.sendOverlayMessage(Component.translatable("primalartifice.mirrored_jar.cleared"));
         }

@@ -54,6 +54,10 @@ public class MirroredJarBlock extends AbstractBlockJar {
         if (!stack.is(PAMirror.MIRRORED_JAR_ITEM.get()) || player.isShiftKeyDown()) {
             return super.useItemOn(stack, state, level, pos, player, hand, hit);
         }
+        var contents = stack.get(com.leclowndu93150.thaumaturge.registry.TTDataComponents.ESSENTIA_CONTENTS.get());
+        if (!stack.has(PAComponents.JAR_LINK.get()) && contents != null && !contents.isEmpty()) {
+            return InteractionResult.FAIL;
+        }
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof MirroredJarBlockEntity jar) {
             UUID link = jar.link();
             if (link == null) {

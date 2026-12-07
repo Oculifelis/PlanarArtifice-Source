@@ -1,6 +1,17 @@
 package com.primalartifice.validation;
 
 import com.google.gson.*;
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
+import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
+import com.primalartifice.PAComponents;
+import com.primalartifice.accretion.AspectCombinerBlockEntity;
+import com.primalartifice.accretion.MachineBlock;
+import com.primalartifice.accretion.PAAccretion;
+import com.primalartifice.mirror.MirroredJarBlockEntity;
+import com.primalartifice.mirror.PAMirror;
+import net.minecraft.core.Direction;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import com.mojang.serialization.JsonOps;
 import java.io.*;
 import java.nio.file.*;
@@ -110,6 +121,69 @@ public final class CoverageSelfTest {
         }
     }
 
+    private static void checkLinkedTransfers(ServerLevel level, BlockPos pos) {
+        var state = PAMirror.MIRRORED_JAR.get().defaultBlockState();
+        var otherPos = pos.east();
+        var original = level.getBlockState(pos);
+        var otherOriginal = level.getBlockState(otherPos);
+        try {
+            level.setBlock(pos, state, 2);
+            level.setBlock(otherPos, state, 2);
+            var a = (MirroredJarBlockEntity) level.getBlockEntity(pos);
+            var b = (MirroredJarBlockEntity) level.getBlockEntity(otherPos);
+            var aer = level.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).getOrThrow(TTAspects.AER);
+            require(a.fill(aer, 10) == 0, "starting fill");
+            var storage = com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities.STORAGE;
+            require(level.getCapability(storage, pos, null) == null, "unsided storage query");
+            require(level.getCapability(storage, pos, Direction.DOWN) == null, "closed jar face");
+            UUID id = UUID.randomUUID();
+            a.setLink(id);
+            b.setLink(id);
+            require(b.amount() == 10, "new linked jar");
+            require(b.drain(aer, 6) && !a.drain(aer, 6) && a.amount() == 4, "double withdrawal");
+            try (var tx = Transaction.openRoot()) {
+                require(a.storage(Direction.UP).extract(aer, 4, tx) == 4, "transactional withdrawal");
+                require(b.storage(Direction.UP).extract(aer, 4, tx) == 0, "transactional double withdrawal");
+            }
+            require(a.amount() == 4 && b.amount() == 4, "transaction rollback");
+            try (var tx = Transaction.openRoot()) {
+                require(b.storage(Direction.UP).insert(aer, 3, tx) == 3, "transactional deposit");
+                tx.commit();
+            }
+            require(a.amount() == 7 && b.amount() == 7, "transaction commit");
+            var drops = Block.getDrops(state, level, otherPos, b);
+            require(drops.size() == 1 && id.equals(drops.getFirst().get(PAComponents.JAR_LINK.get()))
+                    && !drops.getFirst().has(TTDataComponents.ESSENTIA_CONTENTS.get()), "linked drop");
+        } finally {
+            level.setBlock(otherPos, otherOriginal, 2);
+            level.setBlock(pos, original, 2);
+        }
+    }
+
+    private static void checkCombiner(ServerLevel level, BlockPos pos) {
+        var registry = level.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY);
+        var aer = registry.getOrThrow(TTAspects.AER);
+        var ignis = registry.getOrThrow(TTAspects.IGNIS);
+        require(AspectCombinerBlockEntity.combine(level, aer, aer) == null, "two aer");
+        require(AspectCombinerBlockEntity.combine(level, ignis, aer).is(TTAspects.LUX), "reversed lux recipe");
+        var original = level.getBlockState(pos);
+        try {
+            level.setBlock(pos, PAAccretion.ASPECT_COMBINER.get().defaultBlockState()
+                    .setValue(MachineBlock.Horizontal.FACING, Direction.NORTH), 2);
+            var combiner = (AspectCombinerBlockEntity) level.getBlockEntity(pos);
+            require(combiner.addEssentia(aer, 5, Direction.WEST, true) == 1, "simulate input capacity");
+            require(combiner.getEssentiaAmount(Direction.WEST) == 0, "simulation changed input");
+            require(combiner.addEssentia(aer, 1, Direction.WEST) == 1
+                    && combiner.getEssentiaType(Direction.WEST).equals(aer), "input face");
+            require(combiner.addEssentia(ignis, 1, Direction.WEST) == 0, "occupied input");
+            require(combiner.takeEssentia(aer, 1, Direction.WEST, true) == 0, "simulate input removal");
+            require(combiner.addEssentia(aer, 1, Direction.EAST) == 0, "duplicate ingredient");
+            require(combiner.addEssentia(ignis, 1, Direction.EAST) == 1, "complementary input");
+        } finally {
+            level.setBlock(pos, original, 2);
+        }
+    }
+
     @SubscribeEvent
     public static void started(ServerStartedEvent event) {
         if (!Boolean.getBoolean("coverage.enabled")) return;
@@ -138,6 +212,8 @@ public final class CoverageSelfTest {
             });
 
             BlockPos pos = new BlockPos(0, 200, 0);
+            test("linked jar transfers", () -> checkLinkedTransfers(level, pos));
+            test("combiner inputs", () -> checkCombiner(level, pos));
             List<ItemStack> tools = new ArrayList<>(List.of(ItemStack.EMPTY, new ItemStack(Items.SHEARS)));
             for (Item item : List.of(Items.NETHERITE_PICKAXE, Items.NETHERITE_AXE, Items.NETHERITE_SHOVEL, Items.NETHERITE_HOE)) {
                 ItemStack tool = new ItemStack(item);

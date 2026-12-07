@@ -6,11 +6,13 @@ license="${mod_license}"
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
+logoFile="primalartifice_logo.png"
+logoBlur=false
 authors="Oculifelis"
 credits="Original Planar Artifice: Reflected by the Elite Modding Team (Thaumcraft 6, 1.12.2). Thaumaturge by Leclowndu93150 and contributors. This port is a clean reimplementation with new textures, by Oculifelis. Accretion machines from Thaumic Additions: Reconstructed by Zeitheron (GPL-3), via Arcane Accretions by Oculifelis."
 description='''
 Planar Artifice, reimagined as a Thaumaturge addon for NeoForge 26.1.2.
-Glassworking (nine new glasses and glass cutters), Bismuth (reagent transmutation, the aura meter, bismuth caps and the flawless focus), Alkimium (better smelteries, pumps, vents, centrifuge and goggles) and the Mirromirous arts (mirror-linked tools, amulet and jars, the belt of suspension, flawless mirrors).
+Glassworking (eight new glasses and glass cutters), Bismuth (reagent transmutation, the aura meter, bismuth caps and the flawless focus), Alkimium (better smelteries, pumps, vents, centrifuge and goggles) and the Mirromirous arts (mirror-linked tools, amulet and jars, the belt of suspension, flawless mirrors).
 '''
 
 # Hooks the Alkimium pump and vent into Thaumaturge's smelter.
@@ -40,4 +42,20 @@ config="primalartifice.mixins.json"
     type="required"
     versionRange="${thaumaturge_version_range}"
     ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="planarartifice"
+    type="incompatible"
+    versionRange="[0,)"
+    reason="Remove the older Artifice jar when updating to Primal Artifice."
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="cubicartifice"
+    type="incompatible"
+    versionRange="[0,)"
+    reason="Remove the older Artifice jar when updating to Primal Artifice."
+    ordering="NONE"
     side="BOTH"

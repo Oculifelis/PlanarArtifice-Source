@@ -113,6 +113,16 @@ public abstract class EssentiaDeviceBlockEntity extends MachineBlockEntity imple
     }
 
     @Override
+    public int takeEssentia(Holder<IAspect> type, int amount, Direction side, boolean simulate) {
+        return 0;
+    }
+
+    @Override
+    public int spaceFor(Holder<IAspect> type, Direction side) {
+        return addEssentia(type, Integer.MAX_VALUE, side, true);
+    }
+
+    @Override
     public int addEssentia(Holder<IAspect> type, int amount, Direction side) {
         return addEssentia(type, amount, side, false);
     }

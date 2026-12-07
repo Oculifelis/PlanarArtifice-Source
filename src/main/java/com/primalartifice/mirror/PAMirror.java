@@ -105,6 +105,6 @@ public final class PAMirror {
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(EssentiaCapabilities.TRANSPORT, MIRRORED_JAR_BE.get(), (be, side) -> be);
-        event.registerBlockEntity(EssentiaCapabilities.STORAGE, MIRRORED_JAR_BE.get(), (be, side) -> be.storage(side));
+        event.registerBlockEntity(EssentiaCapabilities.STORAGE, MIRRORED_JAR_BE.get(), (be, side) -> side != null && be.isConnectable(side) ? be.storage(side) : null);
     }
 }

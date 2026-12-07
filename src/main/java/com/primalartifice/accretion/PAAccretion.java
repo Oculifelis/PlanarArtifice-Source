@@ -125,7 +125,7 @@ public final class PAAccretion {
         event.registerBlockEntity(EssentiaCapabilities.TRANSPORT, ASPECT_COMBINER_BE.get(), (be, side) -> be);
         event.registerBlockEntity(EssentiaCapabilities.TRANSPORT, AURA_CHARGER_BE.get(), (be, side) -> be);
         event.registerBlockEntity(EssentiaCapabilities.TRANSPORT, FORTIFIED_JAR_BE.get(), (be, side) -> side == null || be.isConnectable(side) ? be : null);
-        event.registerBlockEntity(EssentiaCapabilities.STORAGE, FORTIFIED_JAR_BE.get(), (be, side) -> side == null || be.isConnectable(side) ? be.storage(side) : null);
+        event.registerBlockEntity(EssentiaCapabilities.STORAGE, FORTIFIED_JAR_BE.get(), (be, side) -> side != null && be.isConnectable(side) ? be.storage(side) : null);
         event.registerBlockEntity(AspectCapabilities.CONTAINER, FORTIFIED_JAR_BE.get(), (be, side) -> be);
         event.registerItem(EssentiaCapabilities.CONTAINER, (stack, v) -> ComponentEssentia.jar(stack), FORTIFIED_JAR_ITEM.get());
         event.registerItem(EssentiaCapabilities.ITEM_STORAGE,
